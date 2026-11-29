@@ -44,6 +44,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 36: factor-analysis
 - [ ] Day 37: self-organizing-map
 - [ ] Day 38: learning-vector-quantization
+- [ ] Day 39: kalman-filter
 
 ## How to use this file
 
