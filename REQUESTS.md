@@ -38,6 +38,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] self-organizing-map
 - [x] learning-vector-quantization
 - [x] kalman-filter
+- [x] particle-filter
 
 ## How voting works
 

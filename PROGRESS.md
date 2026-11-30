@@ -45,6 +45,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 37: self-organizing-map
 - [ ] Day 38: learning-vector-quantization
 - [ ] Day 39: kalman-filter
+- [ ] Day 40: particle-filter
 
 ## How to use this file
 
