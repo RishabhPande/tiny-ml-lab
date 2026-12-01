@@ -46,6 +46,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 38: learning-vector-quantization
 - [ ] Day 39: kalman-filter
 - [ ] Day 40: particle-filter
+- [ ] Day 41: genetic-algorithm
 
 ## How to use this file
 

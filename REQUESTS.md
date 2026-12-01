@@ -39,6 +39,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] learning-vector-quantization
 - [x] kalman-filter
 - [x] particle-filter
+- [x] genetic-algorithm
 
 ## How voting works
 
