@@ -47,6 +47,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 39: kalman-filter
 - [ ] Day 40: particle-filter
 - [ ] Day 41: genetic-algorithm
+- [ ] Day 42: simulated-annealing
 
 ## How to use this file
 

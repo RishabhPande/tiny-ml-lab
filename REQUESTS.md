@@ -40,6 +40,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] kalman-filter
 - [x] particle-filter
 - [x] genetic-algorithm
+- [x] simulated-annealing
 
 ## How voting works
 

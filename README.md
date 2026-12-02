@@ -100,6 +100,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 39 | [Kalman Filter](algorithms/kalman-filter/) | Recursive tracking that blends a motion model with noisy measurements, and why a near-frozen model cannot follow a sharp turn |
 | 40 | [Particle Filter](algorithms/particle-filter/) | A cloud of guesses that resamples toward the evidence, and why a cloud with no velocity jitter cannot turn |
 | 41 | [Genetic Algorithm](algorithms/genetic-algorithm/) | Evolution by selection, crossover and mutation, and why a mutation rate of one half turns every child into a coin toss |
+| 42 | [Simulated Annealing](algorithms/simulated-annealing/) | Hot random search that cools into a minimum, and why zero temperature traps it in the first local minimum it finds |
 
 ## 💥 Where they break
 
