@@ -41,6 +41,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] particle-filter
 - [x] genetic-algorithm
 - [x] simulated-annealing
+- [x] metropolis-hastings
 
 ## How voting works
 
