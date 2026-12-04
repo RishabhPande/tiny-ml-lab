@@ -42,6 +42,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] genetic-algorithm
 - [x] simulated-annealing
 - [x] metropolis-hastings
+- [x] gibbs-sampling
 
 ## How voting works
 

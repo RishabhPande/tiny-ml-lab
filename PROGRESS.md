@@ -49,6 +49,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 41: genetic-algorithm
 - [ ] Day 42: simulated-annealing
 - [ ] Day 43: metropolis-hastings
+- [ ] Day 44: gibbs-sampling
 
 ## How to use this file
 

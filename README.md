@@ -102,6 +102,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 41 | [Genetic Algorithm](algorithms/genetic-algorithm/) | Evolution by selection, crossover and mutation, and why a mutation rate of one half turns every child into a coin toss |
 | 42 | [Simulated Annealing](algorithms/simulated-annealing/) | Hot random search that cools into a minimum, and why zero temperature traps it in the first local minimum it finds |
 | 43 | [Metropolis-Hastings](algorithms/metropolis-hastings/) | MCMC sampling from a score alone, and why tiny steps that are almost always accepted never cross between two bumps |
+| 44 | [Gibbs Sampling](algorithms/gibbs-sampling/) | One variable at a time from its conditional, and why near-perfect correlation makes the chain crawl |
 
 ## 💥 Where they break
 
