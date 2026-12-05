@@ -103,6 +103,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 42 | [Simulated Annealing](algorithms/simulated-annealing/) | Hot random search that cools into a minimum, and why zero temperature traps it in the first local minimum it finds |
 | 43 | [Metropolis-Hastings](algorithms/metropolis-hastings/) | MCMC sampling from a score alone, and why tiny steps that are almost always accepted never cross between two bumps |
 | 44 | [Gibbs Sampling](algorithms/gibbs-sampling/) | One variable at a time from its conditional, and why near-perfect correlation makes the chain crawl |
+| 45 | [Hamiltonian Monte Carlo](algorithms/hamiltonian-monte-carlo/) | Gradient-guided leapfrog trips that nearly conserve energy, and why a step size of 2.5 rejects nearly every proposal and freezes the chain |
 
 ## 💥 Where they break
 

@@ -43,6 +43,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] simulated-annealing
 - [x] metropolis-hastings
 - [x] gibbs-sampling
+- [x] hamiltonian-monte-carlo
 
 ## How voting works
 

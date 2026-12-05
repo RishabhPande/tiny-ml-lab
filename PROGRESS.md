@@ -50,6 +50,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 42: simulated-annealing
 - [ ] Day 43: metropolis-hastings
 - [ ] Day 44: gibbs-sampling
+- [ ] Day 45: hamiltonian-monte-carlo
 
 ## How to use this file
 
