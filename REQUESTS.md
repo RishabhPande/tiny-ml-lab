@@ -44,6 +44,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] metropolis-hastings
 - [x] gibbs-sampling
 - [x] hamiltonian-monte-carlo
+- [x] rejection-sampling
 
 ## How voting works
 

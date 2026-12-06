@@ -104,6 +104,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 43 | [Metropolis-Hastings](algorithms/metropolis-hastings/) | MCMC sampling from a score alone, and why tiny steps that are almost always accepted never cross between two bumps |
 | 44 | [Gibbs Sampling](algorithms/gibbs-sampling/) | One variable at a time from its conditional, and why near-perfect correlation makes the chain crawl |
 | 45 | [Hamiltonian Monte Carlo](algorithms/hamiltonian-monte-carlo/) | Gradient-guided leapfrog trips that nearly conserve energy, and why a step size of 2.5 rejects nearly every proposal and freezes the chain |
+| 46 | [Rejection Sampling](algorithms/rejection-sampling/) | Uniform proposals kept under an envelope, and why an envelope below the peak quietly flattens it |
 
 ## 💥 Where they break
 
