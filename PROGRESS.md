@@ -52,6 +52,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 44: gibbs-sampling
 - [ ] Day 45: hamiltonian-monte-carlo
 - [ ] Day 46: rejection-sampling
+- [ ] Day 47: importance-sampling
 
 ## How to use this file
 

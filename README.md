@@ -105,6 +105,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 44 | [Gibbs Sampling](algorithms/gibbs-sampling/) | One variable at a time from its conditional, and why near-perfect correlation makes the chain crawl |
 | 45 | [Hamiltonian Monte Carlo](algorithms/hamiltonian-monte-carlo/) | Gradient-guided leapfrog trips that nearly conserve energy, and why a step size of 2.5 rejects nearly every proposal and freezes the chain |
 | 46 | [Rejection Sampling](algorithms/rejection-sampling/) | Uniform proposals kept under an envelope, and why an envelope below the peak quietly flattens it |
+| 47 | [Importance Sampling](algorithms/importance-sampling/) | Rare-event estimates from a shifted proposal, and why a proposal that never visits the event reports exactly zero |
 
 ## 💥 Where they break
 
