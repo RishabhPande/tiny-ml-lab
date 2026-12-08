@@ -53,6 +53,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 45: hamiltonian-monte-carlo
 - [ ] Day 46: rejection-sampling
 - [ ] Day 47: importance-sampling
+- [ ] Day 48: bootstrap
 
 ## How to use this file
 
