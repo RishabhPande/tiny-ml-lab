@@ -107,6 +107,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 46 | [Rejection Sampling](algorithms/rejection-sampling/) | Uniform proposals kept under an envelope, and why an envelope below the peak quietly flattens it |
 | 47 | [Importance Sampling](algorithms/importance-sampling/) | Rare-event estimates from a shifted proposal, and why a proposal that never visits the event reports exactly zero |
 | 48 | [Bootstrap](algorithms/bootstrap/) | Resampling with replacement to get error bars, and why it can never see past the largest value it was handed |
+| 49 | [Thompson Sampling](algorithms/thompson-sampling/) | Beta posteriors that learn the best arm, and why a confident posterior cannot notice when the arms swap |
 
 ## 💥 Where they break
 

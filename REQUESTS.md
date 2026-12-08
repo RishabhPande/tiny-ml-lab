@@ -47,6 +47,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] rejection-sampling
 - [x] importance-sampling
 - [x] bootstrap
+- [x] thompson-sampling
 
 ## How voting works
 

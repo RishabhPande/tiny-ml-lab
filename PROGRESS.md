@@ -54,6 +54,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 46: rejection-sampling
 - [ ] Day 47: importance-sampling
 - [ ] Day 48: bootstrap
+- [ ] Day 49: thompson-sampling
 
 ## How to use this file
 
