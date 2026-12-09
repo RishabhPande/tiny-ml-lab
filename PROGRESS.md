@@ -55,6 +55,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 47: importance-sampling
 - [ ] Day 48: bootstrap
 - [ ] Day 49: thompson-sampling
+- [ ] Day 50: ucb
 
 ## How to use this file
 
