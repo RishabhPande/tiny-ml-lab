@@ -56,6 +56,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 48: bootstrap
 - [ ] Day 49: thompson-sampling
 - [ ] Day 50: ucb
+- [ ] Day 51: epsilon-greedy
 
 ## How to use this file
 

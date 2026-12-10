@@ -49,6 +49,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] bootstrap
 - [x] thompson-sampling
 - [x] ucb
+- [x] epsilon-greedy
 
 ## How voting works
 
