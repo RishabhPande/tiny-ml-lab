@@ -47,3 +47,20 @@ def test_breaks():
     assert abs(ranks.sum() - 1.0) < 1e-9
     assert ranks[0] < 0.01 and ranks[1] < 0.01
     assert ranks[2] + ranks[3] > 0.99
+
+
+def test_reports_nonconvergence_for_periodic_chain():
+    # Starting at uniform rank, the undamped 3-page star swaps mass
+    # between the hub and its leaves every iteration.
+    adj = adjacency_from_edges(3, [(0, 1), (0, 2), (1, 0), (2, 0)])
+    model = PageRank(damping=1.0, max_iter=4).fit(adj)
+    assert model.n_iter_ == 4
+    assert not model.converged_
+    assert np.allclose(model.ranks_, [1 / 3, 1 / 3, 1 / 3])
+
+
+def test_reports_convergence_on_last_allowed_iteration():
+    adj = adjacency_from_edges(3, [(0, 1), (1, 2), (2, 0)])
+    model = PageRank(max_iter=1).fit(adj)
+    assert model.n_iter_ == 1
+    assert model.converged_
