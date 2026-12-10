@@ -54,7 +54,8 @@ class PageRank:
     def fit(self, adj):
         """Rank the pages in adjacency matrix adj.
 
-        Sets ranks_ (sums to 1) and n_iter_ (iterations run).
+        Sets ranks_ (sums to 1), n_iter_ (iterations run), and
+        converged_ (whether the rank change fell below tol).
         """
         adj = np.asarray(adj, dtype=float)
         if adj.ndim != 2 or adj.shape[0] != adj.shape[1]:
@@ -66,10 +67,12 @@ class PageRank:
         ranks = np.full(n, 1.0 / n)
         teleport = (1.0 - self.damping) / n
         self.n_iter_ = 0
+        self.converged_ = False
         for it in range(1, self.max_iter + 1):
             new_ranks = self.damping * (trans @ ranks) + teleport
             self.n_iter_ = it
             if np.sum(np.abs(new_ranks - ranks)) < self.tol:
+                self.converged_ = True
                 ranks = new_ranks
                 break
             ranks = new_ranks
@@ -97,7 +100,10 @@ def _demo_graph():
 if __name__ == "__main__":
     names, adj = _demo_graph()
     model = PageRank(damping=0.85).fit(adj)
-    print(f"PageRank converged in {model.n_iter_} iterations.")
+    if model.converged_:
+        print(f"PageRank converged in {model.n_iter_} iterations.")
+    else:
+        print(f"PageRank did not converge within {model.n_iter_} iterations.")
     print(f"Ranks sum to {model.ranks_.sum():.6f}.")
     order = np.argsort(-model.ranks_)
     for rank, i in enumerate(order, start=1):
