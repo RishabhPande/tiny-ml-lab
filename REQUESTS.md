@@ -50,6 +50,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] thompson-sampling
 - [x] ucb
 - [x] epsilon-greedy
+- [x] value-iteration
 
 ## How voting works
 

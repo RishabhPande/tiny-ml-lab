@@ -110,6 +110,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 49 | [Thompson Sampling](algorithms/thompson-sampling/) | Beta posteriors that learn the best arm, and why a confident posterior cannot notice when the arms swap |
 | 50 | [UCB](algorithms/ucb/) | Mean plus a confidence bonus that schedules exploration, and why one freak reward of 50 hijacks it for dozens of pulls |
 | 51 | [Epsilon-Greedy](algorithms/epsilon-greedy/) | Running means with a fixed random exploration rate, and why zero exploration locks it onto the first lucky arm forever |
+| 52 | [Value Iteration](algorithms/value-iteration/) | Bellman backups swept to the optimal policy, and why a discount of zero makes it blind past the next step |
 
 ## 💥 Where they break
 
