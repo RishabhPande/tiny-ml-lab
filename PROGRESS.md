@@ -58,6 +58,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 50: ucb
 - [ ] Day 51: epsilon-greedy
 - [ ] Day 52: value-iteration
+- [ ] Day 53: policy-iteration
 
 ## How to use this file
 

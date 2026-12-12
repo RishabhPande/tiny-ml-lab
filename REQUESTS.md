@@ -51,6 +51,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] ucb
 - [x] epsilon-greedy
 - [x] value-iteration
+- [x] policy-iteration
 
 ## How voting works
 

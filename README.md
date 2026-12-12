@@ -111,6 +111,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 50 | [UCB](algorithms/ucb/) | Mean plus a confidence bonus that schedules exploration, and why one freak reward of 50 hijacks it for dozens of pulls |
 | 51 | [Epsilon-Greedy](algorithms/epsilon-greedy/) | Running means with a fixed random exploration rate, and why zero exploration locks it onto the first lucky arm forever |
 | 52 | [Value Iteration](algorithms/value-iteration/) | Bellman backups swept to the optimal policy, and why a discount of zero makes it blind past the next step |
+| 53 | [Policy Iteration](algorithms/policy-iteration/) | Exact policy evaluation and greedy improvement taking turns until no action looks better, and why a model that leaves out the pit certifies a policy that walks straight into it |
 
 ## 💥 Where they break
 
