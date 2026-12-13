@@ -59,6 +59,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 51: epsilon-greedy
 - [ ] Day 52: value-iteration
 - [ ] Day 53: policy-iteration
+- [ ] Day 54: sarsa
 
 ## How to use this file
 

@@ -52,6 +52,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] epsilon-greedy
 - [x] value-iteration
 - [x] policy-iteration
+- [x] sarsa
 
 ## How voting works
 
