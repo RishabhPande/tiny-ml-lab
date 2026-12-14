@@ -113,6 +113,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 52 | [Value Iteration](algorithms/value-iteration/) | Bellman backups swept to the optimal policy, and why a discount of zero makes it blind past the next step |
 | 53 | [Policy Iteration](algorithms/policy-iteration/) | Exact policy evaluation and greedy improvement taking turns until no action looks better, and why a model that leaves out the pit certifies a policy that walks straight into it |
 | 54 | [SARSA](algorithms/sarsa/) | On-policy TD control from the action actually taken next, and why zero exploration learns exactly nothing |
+| 55 | [Monte Carlo](algorithms/monte-carlo/) | First-visit episode averaging, and why a policy that never ends an episode gives it nothing to average |
 
 ## 💥 Where they break
 

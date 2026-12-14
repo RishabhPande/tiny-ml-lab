@@ -53,6 +53,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] value-iteration
 - [x] policy-iteration
 - [x] sarsa
+- [x] monte-carlo
 
 ## How voting works
 

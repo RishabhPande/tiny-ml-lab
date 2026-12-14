@@ -60,6 +60,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 52: value-iteration
 - [ ] Day 53: policy-iteration
 - [ ] Day 54: sarsa
+- [ ] Day 55: monte-carlo
 
 ## How to use this file
 
