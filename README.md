@@ -114,6 +114,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 53 | [Policy Iteration](algorithms/policy-iteration/) | Exact policy evaluation and greedy improvement taking turns until no action looks better, and why a model that leaves out the pit certifies a policy that walks straight into it |
 | 54 | [SARSA](algorithms/sarsa/) | On-policy TD control from the action actually taken next, and why zero exploration learns exactly nothing |
 | 55 | [Monte Carlo](algorithms/monte-carlo/) | First-visit episode averaging, and why a policy that never ends an episode gives it nothing to average |
+| 56 | [Gradient Descent](algorithms/gradient-descent/) | Stepping against the gradient on the loss, and why a learning rate of 1.5 overshoots the bottom until the loss blows up |
 
 ## 💥 Where they break
 

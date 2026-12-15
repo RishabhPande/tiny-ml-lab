@@ -61,6 +61,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 53: policy-iteration
 - [ ] Day 54: sarsa
 - [ ] Day 55: monte-carlo
+- [ ] Day 56: gradient-descent
 
 ## How to use this file
 
