@@ -62,6 +62,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 54: sarsa
 - [ ] Day 55: monte-carlo
 - [ ] Day 56: gradient-descent
+- [ ] Day 57: matrix-factorization
 
 ## How to use this file
 

@@ -115,6 +115,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 54 | [SARSA](algorithms/sarsa/) | On-policy TD control from the action actually taken next, and why zero exploration learns exactly nothing |
 | 55 | [Monte Carlo](algorithms/monte-carlo/) | First-visit episode averaging, and why a policy that never ends an episode gives it nothing to average |
 | 56 | [Gradient Descent](algorithms/gradient-descent/) | Stepping against the gradient on the loss, and why a learning rate of 1.5 overshoots the bottom until the loss blows up |
+| 57 | [Matrix Factorization](algorithms/matrix-factorization/) | Alternating least squares on a ratings matrix, and why a user with no ratings gets the same zero prediction for every item |
 
 ## 💥 Where they break
 

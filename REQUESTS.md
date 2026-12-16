@@ -55,6 +55,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] sarsa
 - [x] monte-carlo
 - [x] gradient-descent
+- [x] matrix-factorization
 
 ## How voting works
 
