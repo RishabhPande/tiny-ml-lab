@@ -90,6 +90,9 @@ class KalmanFilter:
         Z = np.asarray(measurements, dtype=float)
         if Z.ndim != 2 or Z.shape[1] != 2:
             raise ValueError("measurements must be an (n, 2) array")
+        if Z.shape[0] == 0:
+            self.states_ = np.empty((0, 4), dtype=float)
+            return self.states_[:, :2]
         # Constant-velocity transition and position readout.
         F = np.array(
             [[1.0, 0.0, 1.0, 0.0],
