@@ -66,3 +66,12 @@ def test_breaks():
     tuned_est = tuned.track(measured)
     tuned_err = np.sqrt(np.sum((tuned_est - truth) ** 2, axis=1))
     assert float(tuned_err[32:45].mean()) < 1.0
+
+
+def test_empty_track_after_nonempty_track_clears_previous_states():
+    tracker = KalmanFilter()
+    tracker.track([[1.0, 2.0]])
+    positions = tracker.track(np.empty((0, 2)))
+    assert positions.shape == (0, 2)
+    assert tracker.states_.shape == (0, 4)
+    np.testing.assert_array_equal(tracker.track([[3.0, 4.0]]), [[3.0, 4.0]])
