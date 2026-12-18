@@ -56,10 +56,18 @@ def rbf_kernel(X1, X2, length_scale=1.0, signal_std=1.0):
     """
     X1 = np.asarray(X1, dtype=float)
     X2 = np.asarray(X2, dtype=float)
-    sq1 = np.sum(X1 ** 2, axis=1, keepdims=True)
-    sq2 = np.sum(X2 ** 2, axis=1, keepdims=True).T
-    dist_sq = np.maximum(sq1 + sq2 - 2.0 * (X1 @ X2.T), 0.0)
-    return signal_std ** 2 * np.exp(-dist_sq / (2.0 * length_scale ** 2))
+    if X1.ndim != 2 or X2.ndim != 2 or X1.shape[1] != X2.shape[1]:
+        raise ValueError("X1 and X2 must be 2D with the same feature count")
+    # Subtract coordinates first: expanding squared norms can erase
+    # small separations when both points have large coordinates.
+    # Accumulate one feature at a time to avoid a 3D distance array.
+    dist_sq = np.zeros((len(X1), len(X2)))
+    for i in range(X1.shape[1]):
+        delta = X1[:, i, None] - X2[None, :, i]
+        delta /= length_scale
+        np.square(delta, out=delta)
+        dist_sq += delta
+    return signal_std ** 2 * np.exp(-0.5 * dist_sq)
 
 
 class GaussianProcessRegressor:
