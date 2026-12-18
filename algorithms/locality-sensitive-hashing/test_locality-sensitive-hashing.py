@@ -69,3 +69,22 @@ def test_breaks():
     # And the true neighbor is almost never recovered.
     assert recall < 0.2
     assert recall < good_recall - 0.5
+
+
+def test_cosine_ranking_is_independent_of_vector_length():
+    """A long off-axis vector must not outrank a shorter exact match."""
+    points = np.array([[10.0, 10.0], [1.0, 0.0], [4.0, 0.0]])
+    query = np.array([2.0, 0.0])
+    # Put all three points in the query's bucket, so this tests ranking,
+    # not the chance of a collision with randomly chosen planes.
+    planes = np.array([[[1.0, 0.0]]])
+    tables = [{(True,): [0, 1, 2]}]
+    assert search(points, planes, tables, query, k=3) == [1, 2, 0]
+    assert _impl.brute_force_top1(points, query) == 1
+    assert _impl.brute_force_top1(points, query, exclude=1) == 2
+
+    # Cosine rankings also hold when representable finite magnitudes
+    # would overflow or underflow an unscaled sum of squares.
+    scaled = points * np.array([1e150, 1e-200, 1e200])[:, None]
+    assert search(scaled, planes, tables, query, k=3) == [1, 2, 0]
+    assert _impl.brute_force_top1(scaled, query) == 1
