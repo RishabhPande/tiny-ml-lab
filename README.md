@@ -117,6 +117,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 56 | [Gradient Descent](algorithms/gradient-descent/) | Stepping against the gradient on the loss, and why a learning rate of 1.5 overshoots the bottom until the loss blows up |
 | 57 | [Matrix Factorization](algorithms/matrix-factorization/) | Alternating least squares on a ratings matrix, and why a user with no ratings gets the same zero prediction for every item |
 | 58 | [Locality-Sensitive Hashing](algorithms/locality-sensitive-hashing/) | Random hyperplanes that bucket near neighbors together, and why too many bits in one table shatter the buckets and hide the true neighbor |
+| 59 | [Bloom Filter](algorithms/bloom-filter/) | A bit array that never loses a member, and why a filter packed past its size says yes to everyone |
 
 ## 💥 Where they break
 

@@ -56,6 +56,8 @@ algorithm with clearly more votes jumps the queue.
 - [x] monte-carlo
 - [x] gradient-descent
 - [x] matrix-factorization
+- [x] locality-sensitive-hashing
+- [x] bloom-filter
 
 ## How voting works
 
