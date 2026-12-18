@@ -118,6 +118,19 @@ def candidate_set(planes, tables, query):
     return sorted(found)
 
 
+def _unit_rows(rows):
+    """Normalize rows without squaring very large or small values."""
+    scale = np.max(np.abs(rows), axis=-1, keepdims=True)
+    scaled = rows / np.where(scale == 0, 1.0, scale)
+    norm = np.linalg.norm(scaled, axis=-1, keepdims=True)
+    return scaled / np.where(norm == 0, 1.0, norm)
+
+
+def _cosine_scores(rows, query):
+    # A zero vector has no direction; use score zero for it in this demo.
+    return _unit_rows(rows) @ _unit_rows(query)
+
+
 def search(X, planes, tables, query, k=1):
     """Return the indices of the k best candidates by cosine.
 
@@ -131,7 +144,7 @@ def search(X, planes, tables, query, k=1):
     cands = candidate_set(planes, tables, query)
     if not cands:
         return []
-    sims = X[cands] @ query
+    sims = _cosine_scores(X[cands], query)
     order = np.argsort(-sims, kind="stable")
     return [cands[i] for i in order[:int(k)]]
 
@@ -144,7 +157,7 @@ def brute_force_top1(X, query, exclude=None):
     """
     X = np.asarray(X, dtype=float)
     query = np.asarray(query, dtype=float)
-    sims = X @ query
+    sims = _cosine_scores(X, query)
     if exclude is not None:
         sims = sims.copy()
         sims[int(exclude)] = -np.inf
