@@ -57,3 +57,21 @@ def test_breaks():
     matched.fit(X_train, y_train)
     matched_mean, _ = matched.predict(X_test)
     assert r2_score(y_test, matched_mean) > 0.95
+
+def test_rbf_kernel_keeps_small_separations_at_large_offsets():
+    left = np.array([[0.0, 0.0], [1.0, 1.0]])
+    right = np.array([[0.0, 1.0], [2.0, 3.0], [1.0, 1.0]])
+    offset = np.array([1e9, -2e9])
+    expected = 4.0 * np.exp(-np.array([[1.0, 13.0, 2.0], [1.0, 5.0, 0.0]]) / 8)
+    result = _impl.rbf_kernel(left + offset, right + offset,
+                              length_scale=2.0, signal_std=2.0)
+    np.testing.assert_allclose(result, expected)
+
+
+def test_gaussian_process_prediction_is_translation_invariant():
+    train = np.array([[0.0], [1.0], [3.0]])
+    query = np.array([[0.5], [2.0], [6.0]])
+    y = np.array([0.0, 1.0, -1.0])
+    expected = GaussianProcessRegressor().fit(train, y).predict(query)
+    shifted = GaussianProcessRegressor().fit(train + 1e9, y).predict(query + 1e9)
+    np.testing.assert_allclose(shifted, expected, atol=1e-12)
