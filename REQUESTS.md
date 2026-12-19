@@ -58,6 +58,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] matrix-factorization
 - [x] locality-sensitive-hashing
 - [x] bloom-filter
+- [x] count-min-sketch
 
 ## How voting works
 

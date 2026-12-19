@@ -118,6 +118,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 57 | [Matrix Factorization](algorithms/matrix-factorization/) | Alternating least squares on a ratings matrix, and why a user with no ratings gets the same zero prediction for every item |
 | 58 | [Locality-Sensitive Hashing](algorithms/locality-sensitive-hashing/) | Random hyperplanes that bucket near neighbors together, and why too many bits in one table shatter the buckets and hide the true neighbor |
 | 59 | [Bloom Filter](algorithms/bloom-filter/) | A bit array that never loses a member, and why a filter packed past its size says yes to everyone |
+| 60 | [Count-Min Sketch](algorithms/count-min-sketch/) | A small table that counts a whole stream, and why a table with too few columns makes every rare item look heavy |
 
 ## 💥 Where they break
 

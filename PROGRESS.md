@@ -65,6 +65,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 57: matrix-factorization
 - [ ] Day 58: locality-sensitive-hashing
 - [ ] Day 59: bloom-filter
+- [ ] Day 60: count-min-sketch
 
 ## How to use this file
 
