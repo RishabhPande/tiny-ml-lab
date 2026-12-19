@@ -38,3 +38,21 @@ def test_breaks():
     pca = PCA(n_components=1).fit(X)
     assert pca.explained_variance_ratio_[0] < 0.7
     assert 1.0 - pca.explained_variance_ratio_[0] > 0.3
+
+
+def test_constant_features_report_zero_explained_variance_without_warning():
+    X = np.tile([1.0, -2.0, 4.0], (8, 1))
+    with np.errstate(invalid="raise", divide="raise"):
+        pca = PCA(n_components=1).fit(X)
+    np.testing.assert_array_equal(pca.explained_variance_, [0.0, 0.0, 0.0])
+    np.testing.assert_array_equal(pca.explained_variance_ratio_, [0.0, 0.0, 0.0])
+    projection = pca.transform(X)
+    np.testing.assert_array_equal(projection, np.zeros((8, 1)))
+    np.testing.assert_array_equal(pca.inverse_transform(projection), X)
+
+
+def test_rank_one_data_never_reports_negative_variance():
+    X = np.arange(-5.0, 6.0)[:, None] * [1.0, 2.0, 3.0, 4.0]
+    pca = PCA(n_components=1).fit(X)
+    assert np.all(pca.explained_variance_ >= 0.0)
+    np.testing.assert_allclose(pca.explained_variance_ratio_, [1.0, 0.0, 0.0, 0.0], atol=1e-12)

@@ -21,9 +21,15 @@ class PCA:
         cov = np.atleast_2d(cov)
         eigvals, eigvecs = np.linalg.eigh(cov)
         order = np.argsort(eigvals)[::-1]
-        self.explained_variance_ = eigvals[order]
+        # Covariance is positive semidefinite, but roundoff can make
+        # eigenvalues near zero slightly negative.
+        self.explained_variance_ = np.maximum(eigvals[order], 0.0)
         total = self.explained_variance_.sum()
-        self.explained_variance_ratio_ = self.explained_variance_ / total
+        # With no variance to explain, no component gets a share.
+        self.explained_variance_ratio_ = (
+            self.explained_variance_ / total if total > 0
+            else np.zeros_like(self.explained_variance_)
+        )
         self.components_ = eigvecs[:, order].T
         return self
 
