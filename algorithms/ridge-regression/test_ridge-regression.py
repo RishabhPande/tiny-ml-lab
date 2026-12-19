@@ -58,3 +58,22 @@ def test_breaks():
     assert np.all(np.abs(crushed.coef_) < 0.01)
     assert crushed.score(X_test, y_test) < 0.05
     assert good.score(X_test, y_test) > crushed.score(X_test, y_test) + 0.90
+
+
+def test_zero_alpha_keeps_a_signal_between_nearly_duplicate_features():
+    x = np.array([-3.0, -2.0, -1.0, 1.0, 2.0, 3.0])
+    signal = np.array([1.0, -2.0, 1.0, 1.0, -2.0, 1.0])
+    X = np.column_stack((x, x + 1e-8 * signal))
+    y = 2.0 + signal
+    model = Ridge(alpha=0.0).fit(X, y)
+    np.testing.assert_allclose(model.predict(X), y, rtol=0, atol=1e-6)
+    np.testing.assert_allclose(model.intercept_, 2.0, rtol=0, atol=1e-6)
+
+
+def test_zero_alpha_fits_duplicate_features_with_minimum_norm_slopes():
+    x = np.arange(-3.0, 4.0)
+    X = np.column_stack((x, x))
+    y = 2.0 + 4.0 * x
+    model = Ridge(alpha=0.0).fit(X, y)
+    np.testing.assert_allclose(model.coef_, [2.0, 2.0])
+    np.testing.assert_allclose(model.predict(X), y)
