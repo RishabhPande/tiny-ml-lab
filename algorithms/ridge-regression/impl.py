@@ -54,7 +54,8 @@ class Ridge:
 
     fit centers X and y, solves (X^T X + alpha I) w = X^T y on
     the centered data, and recovers the intercept from the
-    means. alpha = 0 is ordinary least squares.
+    means. At alpha = 0, solve ordinary least squares on the
+    centered design directly rather than forming normal equations.
     """
 
     def __init__(self, alpha=1.0):
@@ -70,11 +71,17 @@ class Ridge:
         y_mean = y.mean()
         Xc = X - x_mean
         yc = y - y_mean
-        system = Xc.T @ Xc + self.alpha * np.eye(X.shape[1])
-        try:
-            self.coef_ = np.linalg.solve(system, Xc.T @ yc)
-        except np.linalg.LinAlgError:
-            self.coef_ = np.linalg.pinv(system) @ (Xc.T @ yc)
+        if self.alpha == 0:
+            # Normal equations square the condition number and can lose
+            # directions that are still resolved in the original design.
+            self.coef_, _, _, _ = np.linalg.lstsq(Xc, yc, rcond=None)
+        else:
+            system = Xc.T @ Xc + self.alpha * np.eye(X.shape[1])
+            rhs = Xc.T @ yc
+            try:
+                self.coef_ = np.linalg.solve(system, rhs)
+            except np.linalg.LinAlgError:
+                self.coef_ = np.linalg.pinv(system) @ rhs
         self.intercept_ = float(y_mean - x_mean @ self.coef_)
         return self
 
