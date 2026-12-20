@@ -99,3 +99,30 @@ def test_neighbors_match_full_sort_without_distance_ties(k):
         expected.append(labels[np.argmax(counts)])
     model = KNNClassifier(n_neighbors=k).fit(X, y)
     assert model.predict(queries).tolist() == expected
+
+
+def test_memory_blocking_preserves_neighbor_votes(monkeypatch):
+    rng = np.random.default_rng(34)
+    train = rng.integers(-3, 4, size=(40, 6)).astype(float)
+    train[1] = train[0]
+    labels = rng.choice(["a", "b", "c"], size=len(train))
+    queries = np.vstack([train[:1], rng.integers(-3, 4, size=(16, train.shape[1]))])
+    # Reference the original full-batch distance and neighbor selection.
+    dist = np.linalg.norm(queries[:, None, :] - train[None, :, :], axis=2)
+    neighbors = np.argpartition(dist, 3, axis=1)[:, :4]
+    def vote(row):
+        values, counts = np.unique(labels[row], return_counts=True)
+        return values[np.argmax(counts)]
+    expected = [vote(row) for row in neighbors]
+
+    # Force two queries per block and verify that the final block is short.
+    monkeypatch.setattr(_impl, "_DISTANCE_BLOCK_BYTES", 2 * train.nbytes, raising=False)
+    norm = np.linalg.norm
+    seen = []
+    def track_norm(values, **kwargs):
+        seen.append(values.shape)
+        return norm(values, **kwargs)
+    monkeypatch.setattr(_impl.np.linalg, "norm", track_norm)
+    model = KNNClassifier(n_neighbors=4).fit(train, labels)
+    assert model.predict(queries).tolist() == expected
+    assert seen == [(2, 40, 6)] * 8 + [(1, 40, 6)]

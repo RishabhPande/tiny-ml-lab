@@ -6,6 +6,9 @@ Run: python algorithms/knn/impl.py
 import numpy as np
 
 
+_DISTANCE_BLOCK_BYTES = 8 * 1024 * 1024
+
+
 class KNNClassifier:
     """Majority vote of the k nearest training points. Ties go to the
     smallest label."""
@@ -27,14 +30,18 @@ class KNNClassifier:
                 or not 1 <= k <= len(self.X_)):
             raise ValueError("n_neighbors must be an integer between 1 and the training row count")
         X = np.asarray(X, dtype=float)
-        dist = np.linalg.norm(X[:, None, :] - self.X_[None, :, :], axis=2)
-        neighbors = np.argpartition(dist, k - 1, axis=1)[
-            :, : self.n_neighbors
-        ]
+        # Each query needs one temporary copy of the training matrix to
+        # compute its distances. Bound the size of that difference array
+        # across a block, with one query as the minimum useful block.
+        block_size = max(1, _DISTANCE_BLOCK_BYTES // max(1, self.X_.nbytes))
         out = []
-        for row in neighbors:
-            labels, counts = np.unique(self.y_[row], return_counts=True)
-            out.append(labels[np.argmax(counts)])
+        for start in range(0, len(X), block_size):
+            queries = X[start:start + block_size]
+            dist = np.linalg.norm(queries[:, None, :] - self.X_[None, :, :], axis=2)
+            neighbors = np.argpartition(dist, k - 1, axis=1)[:, :k]
+            for row in neighbors:
+                labels, counts = np.unique(self.y_[row], return_counts=True)
+                out.append(labels[np.argmax(counts)])
         return np.array(out)
 
 
