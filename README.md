@@ -119,6 +119,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 58 | [Locality-Sensitive Hashing](algorithms/locality-sensitive-hashing/) | Random hyperplanes that bucket near neighbors together, and why too many bits in one table shatter the buckets and hide the true neighbor |
 | 59 | [Bloom Filter](algorithms/bloom-filter/) | A bit array that never loses a member, and why a filter packed past its size says yes to everyone |
 | 60 | [Count-Min Sketch](algorithms/count-min-sketch/) | A small table that counts a whole stream, and why a table with too few columns makes every rare item look heavy |
+| 61 | [HyperLogLog](algorithms/hyperloglog/) | Registers that count distinct items without storing them, and why 16 registers can miss a third of the count |
 
 ## 💥 Where they break
 

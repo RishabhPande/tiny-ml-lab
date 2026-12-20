@@ -59,6 +59,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] locality-sensitive-hashing
 - [x] bloom-filter
 - [x] count-min-sketch
+- [x] hyperloglog
 
 ## How voting works
 

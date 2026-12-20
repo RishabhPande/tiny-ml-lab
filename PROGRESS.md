@@ -66,6 +66,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 58: locality-sensitive-hashing
 - [ ] Day 59: bloom-filter
 - [ ] Day 60: count-min-sketch
+- [ ] Day 61: hyperloglog
 
 ## How to use this file
 
