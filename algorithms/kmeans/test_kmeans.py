@@ -44,3 +44,15 @@ def test_breaks():
     true = np.array([0] * 100 + [1] * 100)
     km = KMeans(n_clusters=2, seed=0).fit(X)
     assert _best_accuracy(true, km.labels_) < 0.75
+
+
+def test_iteration_limit_reports_labels_and_inertia_for_the_final_centers(monkeypatch):
+    X = np.array([[0.0], [1.0], [3.0], [10.0]])
+    initial = np.array([[0.0], [3.0]])
+    model = KMeans(n_clusters=2, max_iter=1)
+    monkeypatch.setattr(model, "_init_centers", lambda X, rng: initial)
+    model.fit(X)
+    np.testing.assert_allclose(model.centers_, [[0.5], [6.5]])
+    np.testing.assert_array_equal(model.labels_, [0, 0, 0, 1])
+    np.testing.assert_array_equal(model.labels_, model.predict(X))
+    np.testing.assert_allclose(model.inertia_, 19.0)
