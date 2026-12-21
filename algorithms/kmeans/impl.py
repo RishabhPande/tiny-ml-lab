@@ -41,12 +41,15 @@ class KMeans:
                     for k in range(self.n_clusters)
                 ]
             )
-            if np.allclose(new, centers):
-                break
+            converged = np.allclose(new, centers)
             centers = new
+            if converged:
+                break
         self.centers_ = centers
-        self.labels_ = labels
-        self.inertia_ = float(np.sum(np.min(dist, axis=1) ** 2))
+        # The final update may change assignments, even if the iteration
+        # budget is exhausted. Report distances to the centers we keep.
+        self.labels_ = self.predict(X)
+        self.inertia_ = float(np.sum((X - centers[self.labels_]) ** 2))
         return self
 
     def predict(self, X):
