@@ -35,9 +35,12 @@ class GaussianNB:
         log_post = []
         for i in range(len(self.classes_)):
             log_prior = np.log(self.priors_[i])
+            variance = self.vars_[i]
+            # Keep the intermediate calculations in range: scale before
+            # squaring and take logs before combining the normalizer.
+            standardized = (X - self.means_[i]) / np.sqrt(variance)
             log_lik = -0.5 * np.sum(
-                np.log(2 * np.pi * self.vars_[i])
-                + (X - self.means_[i]) ** 2 / self.vars_[i],
+                np.log(2 * np.pi) + np.log(variance) + standardized ** 2,
                 axis=1,
             )
             log_post.append(log_prior + log_lik)
