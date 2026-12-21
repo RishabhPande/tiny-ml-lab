@@ -55,3 +55,19 @@ def test_breaks():
     point_dup = np.hstack([point[:, [0]], np.repeat(point[:, [1]], 100, axis=1)])
     dup = GaussianNB().fit(X_dup, y)
     assert dup.predict(point_dup)[0] == 0
+
+
+def test_predict_proba_keeps_finite_likelihoods_when_raw_square_overflows():
+    train = np.array([[-1e150], [1e150], [0.0], [2e150]])
+    model = GaussianNB().fit(train, [0, 0, 1, 1])
+    with np.errstate(over="raise", invalid="raise"):
+        probs = model.predict_proba([[1e155], [-1e155]])
+    np.testing.assert_allclose(probs.sum(axis=1), 1.0)
+    np.testing.assert_array_equal(np.argmax(probs, axis=1), [1, 0])
+
+
+def test_log_likelihood_can_handle_finite_variances_near_float_limit():
+    model = GaussianNB(var_smoothing=1e308).fit([[0.0], [1.0], [2.0]], [0, 1, 1])
+    with np.errstate(over="raise", invalid="raise"):
+        probs = model.predict_proba([[0.0]])
+    np.testing.assert_allclose(probs, [[1.0 / 3.0, 2.0 / 3.0]])
