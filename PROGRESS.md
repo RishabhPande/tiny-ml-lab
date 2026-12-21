@@ -67,6 +67,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 59: bloom-filter
 - [ ] Day 60: count-min-sketch
 - [ ] Day 61: hyperloglog
+- [ ] Day 62: minhash
 
 ## How to use this file
 

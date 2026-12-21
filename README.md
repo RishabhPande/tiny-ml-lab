@@ -120,6 +120,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 59 | [Bloom Filter](algorithms/bloom-filter/) | A bit array that never loses a member, and why a filter packed past its size says yes to everyone |
 | 60 | [Count-Min Sketch](algorithms/count-min-sketch/) | A small table that counts a whole stream, and why a table with too few columns makes every rare item look heavy |
 | 61 | [HyperLogLog](algorithms/hyperloglog/) | Registers that count distinct items without storing them, and why 16 registers can miss a third of the count |
+| 62 | [MinHash](algorithms/minhash/) | Smallest hashes that guess how much two sets overlap, and why a 4 hash signature can read a faint overlap as five times too big |
 
 ## 💥 Where they break
 

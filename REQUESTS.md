@@ -60,6 +60,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] bloom-filter
 - [x] count-min-sketch
 - [x] hyperloglog
+- [x] minhash
 
 ## How voting works
 
