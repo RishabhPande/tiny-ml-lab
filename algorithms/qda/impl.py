@@ -72,7 +72,7 @@ class QDA:
     predict returns the class with the highest Gaussian log
     posterior, including the log determinant term that rewards a
     class whose spread matches the point. A small `reg` ridge on
-    each covariance keeps the inverse stable on collinear data.
+    each covariance helps keep it positive definite on collinear data.
     """
 
     def __init__(self, reg=1e-6):
@@ -88,16 +88,20 @@ class QDA:
         covs = []
         priors = []
         logdets = []
+        factors = []
         for c in classes:
             Xc = X[y == c]
             mean_c = Xc.mean(axis=0)
             centered = Xc - mean_c
             denom = max(Xc.shape[0] - 1, 1)
             cov_c = centered.T @ centered / denom + self.reg * np.eye(d)
-            sign, logdet = np.linalg.slogdet(cov_c)
-            if sign <= 0:
+            try:
+                factor = np.linalg.cholesky(cov_c)
+            except np.linalg.LinAlgError:
                 cov_c = cov_c + 1e-4 * np.eye(d)
-                sign, logdet = np.linalg.slogdet(cov_c)
+                factor = np.linalg.cholesky(cov_c)
+            logdet = 2 * np.log(np.diag(factor)).sum()
+            factors.append(factor)
             means.append(mean_c)
             covs.append(cov_c)
             priors.append(Xc.shape[0] / X.shape[0])
@@ -106,6 +110,7 @@ class QDA:
         self.covs_ = np.array(covs)
         self.priors_ = np.array(priors)
         self.logdets_ = np.array(logdets)
+        self._factors = np.array(factors)
         return self
 
     def log_posterior(self, X):
@@ -113,9 +118,10 @@ class QDA:
         X = np.asarray(X, dtype=float)
         scores = []
         for k in range(len(self.classes_)):
-            inv = np.linalg.pinv(self.covs_[k])
             diff = X - self.means_[k]
-            maha = np.sum((diff @ inv) * diff, axis=1)
+            # Both the distance and log determinant use the same covariance.
+            whitened = np.linalg.solve(self._factors[k], diff.T)
+            maha = np.sum(whitened**2, axis=0)
             score = -0.5 * self.logdets_[k] - 0.5 * maha + np.log(self.priors_[k])
             scores.append(score)
         return np.array(scores).T
