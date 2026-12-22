@@ -52,3 +52,18 @@ def test_breaks():
     assert noisy_acc < 0.90
     assert noisy_acc < noisy_stump.score(X_test, y_test) - 0.05
     assert clean.score(X_test, y_test) > noisy_acc + 0.10
+
+
+def test_constant_features_still_learn_the_majority_label():
+    X = np.ones((4, 2))
+    model = AdaBoost(n_estimators=5).fit(X, [-1, -1, -1, 1])
+    np.testing.assert_array_equal(model.predict([[1, 1], [4, -2]]), [-1, -1])
+    np.testing.assert_allclose(model.errors, [0.25])
+
+
+def test_constant_vote_can_beat_every_available_split():
+    X = np.repeat([0.0, 1.0], 4)[:, None]
+    y = np.tile([-1, -1, -1, 1], 2)
+    model = AdaBoost(n_estimators=1).fit(X, y)
+    np.testing.assert_allclose(model.errors, [0.25])
+    np.testing.assert_array_equal(model.predict([[0.0], [1.0]]), [-1, -1])
