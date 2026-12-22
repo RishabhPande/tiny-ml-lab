@@ -44,8 +44,8 @@ def _fit_stump(X, y, w):
     """Best decision stump under sample weights w.
 
     Tries every feature, up to 20 thresholds per feature, and both
-    polarities, and returns (error, feature, threshold, polarity)
-    for the stump with the lowest weighted error.
+    polarities. The stump with the lowest weighted error may be a
+    constant vote, represented by a feature and threshold of None.
     """
     best = None
     for j in range(X.shape[1]):
@@ -61,11 +61,18 @@ def _fit_stump(X, y, w):
                 err = float(np.sum(w[pred != y]))
                 if best is None or err < best[0]:
                     best = (err, j, float(t), pol)
+    # A split is optional: neither side may justify its own label.
+    for pol in (1, -1):
+        err = float(np.sum(w[y != pol]))
+        if best is None or err < best[0]:
+            best = (err, None, None, pol)
     return best
 
 
 def _stump_predict(stump, X):
     _, j, t, pol = stump
+    if j is None:
+        return np.full(X.shape[0], pol)
     return np.where(X[:, j] >= t, pol, -pol)
 
 
