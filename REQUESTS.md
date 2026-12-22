@@ -61,6 +61,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] count-min-sketch
 - [x] hyperloglog
 - [x] minhash
+- [x] reservoir-sampling
 
 ## How voting works
 

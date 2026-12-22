@@ -68,6 +68,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 60: count-min-sketch
 - [ ] Day 61: hyperloglog
 - [ ] Day 62: minhash
+- [ ] Day 63: reservoir-sampling
 
 ## How to use this file
 
