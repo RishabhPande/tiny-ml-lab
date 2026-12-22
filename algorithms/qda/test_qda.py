@@ -54,3 +54,22 @@ def test_breaks():
     big = QDA().fit(X_big, y_big)
     big_test_acc = big.score(X_test, y_test)
     assert big_test_acc > test_acc + 0.15
+
+
+def test_log_posterior_uses_narrow_axis_of_positive_definite_covariance():
+    # The classes differ only along an axis whose variance is roughly
+    # 1e-16 times the largest variance. It still separates the classes.
+    grid = np.array([[-1e8, -1.0], [-1e8, 1.0], [1e8, -1.0], [1e8, 1.0]])
+    X = np.vstack([grid, grid + [0.0, 4.0]])
+    model = QDA(reg=0).fit(X, np.repeat([0, 1], 4))
+    query = np.array([[0.0, 0.0], [0.0, 4.0], [0.0, 2.0]])
+    delta = query[:, 1, None] - np.array([0.0, 4.0])
+    base = -0.5 * np.log(16e16 / 9) - np.log(2.0)
+    np.testing.assert_allclose(model.log_posterior(query), base - 0.5 * delta**2 / (4 / 3))
+    np.testing.assert_array_equal(model.predict(query[:2]), [0, 1])
+
+
+def test_singular_class_covariance_still_gets_a_ridge():
+    model = QDA(reg=0).fit([[0, 0], [2, 0], [10, 0], [12, 0]], [0, 0, 1, 1])
+    assert np.isfinite(model.log_posterior([[1, 0], [11, 0]])).all()
+    np.testing.assert_array_equal(model.predict([[1, 0], [11, 0]]), [0, 1])
