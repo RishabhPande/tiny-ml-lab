@@ -87,3 +87,28 @@ def test_rejects_bad_input():
     else:
         raise AssertionError(
             "expected ValueError for both stopping rules")
+
+
+def test_linkage_updates_preserve_cluster_distance_and_threshold():
+    # Single linkage can cross two steps of length 1 and 2, while
+    # complete linkage requires the distance from 0 to 3 as well.
+    X = [[0.0], [1.0], [3.0]]
+    single = AgglomerativeClustering(linkage="single", distance_threshold=2.0)
+    complete = AgglomerativeClustering(linkage="complete", distance_threshold=2.0)
+    np.testing.assert_array_equal(single.fit_predict(X), [0, 0, 0])
+    np.testing.assert_array_equal(complete.fit_predict(X), [0, 0, 1])
+
+    # The first three points merge. The average distance from that
+    # cluster to 10 is (10 + 9 + 7) / 3, not ((10 + 9) / 2 + 7) / 2.
+    X.append([10.0])
+    below = AgglomerativeClustering(linkage="average", distance_threshold=8.5)
+    above = AgglomerativeClustering(linkage="average", distance_threshold=8.75)
+    np.testing.assert_array_equal(below.fit_predict(X), [0, 0, 0, 1])
+    np.testing.assert_array_equal(above.fit_predict(X), [0, 0, 0, 0])
+
+
+def test_tied_merge_order_matches_input_order():
+    for linkage in ("single", "complete", "average"):
+        model = AgglomerativeClustering(n_clusters=3, linkage=linkage)
+        np.testing.assert_array_equal(model.fit_predict([[0], [1], [2], [3]]),
+                                      [0, 0, 1, 2])

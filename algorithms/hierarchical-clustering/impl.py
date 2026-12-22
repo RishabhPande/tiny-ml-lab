@@ -10,8 +10,8 @@ the farthest pair, and average linkage uses the mean of all
 cross pairs. The merge history is a dendrogram, so the same run
 can be cut at different heights for different cluster counts.
 This file keeps the simple version: a full pairwise distance
-matrix and a direct search for the closest pair at each step,
-which is fine at this scale (numpy only).
+matrix and a direct search for the closest pair at each step.
+Only distances involving the new cluster need updating (numpy only).
 Run: python algorithms/hierarchical-clustering/impl.py
 """
 
@@ -60,14 +60,6 @@ def _pairwise_distances(X):
     return np.sqrt(np.sum(diff ** 2, axis=2))
 
 
-def _linkage_distance(D, a, b, linkage):
-    vals = D[np.ix_(a, b)]
-    if linkage == "single":
-        return float(np.min(vals))
-    if linkage == "complete":
-        return float(np.max(vals))
-    return float(np.mean(vals))
-
 
 class AgglomerativeClustering:
     """Agglomerative clustering with single, complete, or
@@ -112,32 +104,47 @@ class AgglomerativeClustering:
             raise ValueError(
                 "n_clusters must not exceed the number of points")
         D = _pairwise_distances(X)
+        np.fill_diagonal(D, np.inf)
         clusters = [[i] for i in range(X.shape[0])]
-        while len(clusters) > 1:
+        sizes = np.ones(X.shape[0], dtype=int)
+        remaining = len(clusters)
+        while remaining > 1:
             if (self.distance_threshold is None
-                    and len(clusters) <= self.n_clusters):
+                    and remaining <= self.n_clusters):
                 break
-            best = None
-            best_d = np.inf
-            for a in range(len(clusters)):
-                for b in range(a + 1, len(clusters)):
-                    d = _linkage_distance(
-                        D, clusters[a], clusters[b], self.linkage)
-                    if d < best_d:
-                        best_d = d
-                        best = (a, b)
+            # The matrix is symmetric and dead slots are infinite. The
+            # first minimum in row order is the first live pair (a, b).
+            a, b = np.unravel_index(np.argmin(D), D.shape)
+            best_d = D[a, b]
             if (self.distance_threshold is not None
                     and best_d > self.distance_threshold):
                 break
-            a, b = best
-            clusters[a] = clusters[a] + clusters[b]
-            del clusters[b]
+            if not np.isfinite(best_d):
+                raise ValueError("no finite distance between remaining clusters")
+            others = np.flatnonzero(sizes)
+            others = others[(others != a) & (others != b)]
+            da, db = D[a, others], D[b, others]
+            if self.linkage == "single":
+                updated = np.minimum(da, db)
+            elif self.linkage == "complete":
+                updated = np.maximum(da, db)
+            else:
+                # Weight by membership so every original cross-pair
+                # contributes equally to the new average distance.
+                total = sizes[a] + sizes[b]
+                updated = (sizes[a] * da + sizes[b] * db) / total
+            D[a, others] = D[others, a] = updated
+            D[b, :] = D[:, b] = np.inf
+            clusters[a].extend(clusters[b])
+            clusters[b] = []
+            sizes[a] += sizes[b]
+            sizes[b] = 0
+            remaining -= 1
         labels = np.empty(X.shape[0], dtype=int)
-        for k, members in enumerate(clusters):
-            for i in members:
-                labels[i] = k
+        for k, members in enumerate(cluster for cluster in clusters if cluster):
+            labels[members] = k
         self.labels_ = labels
-        self.n_clusters_ = len(clusters)
+        self.n_clusters_ = remaining
         return self
 
     def fit_predict(self, X):
