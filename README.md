@@ -122,6 +122,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 61 | [HyperLogLog](algorithms/hyperloglog/) | Registers that count distinct items without storing them, and why 16 registers can miss a third of the count |
 | 62 | [MinHash](algorithms/minhash/) | Smallest hashes that guess how much two sets overlap, and why a 4 hash signature can read a faint overlap as five times too big |
 | 63 | [Reservoir Sampling](algorithms/reservoir-sampling/) | A uniform sample of a stream of unknown length kept in one pass, and why a reservoir of 10 can miss a 1 percent slice entirely |
+| 64 | [Conformal Prediction](algorithms/conformal-prediction/) | Intervals with a coverage promise from calibration residuals, and why the promise dies when the process shifts |
 
 ## 💥 Where they break
 

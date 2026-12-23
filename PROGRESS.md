@@ -69,6 +69,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 61: hyperloglog
 - [ ] Day 62: minhash
 - [ ] Day 63: reservoir-sampling
+- [ ] Day 64: conformal-prediction
 
 ## How to use this file
 

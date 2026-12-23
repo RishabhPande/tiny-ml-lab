@@ -62,6 +62,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] hyperloglog
 - [x] minhash
 - [x] reservoir-sampling
+- [x] conformal-prediction
 
 ## How voting works
 
