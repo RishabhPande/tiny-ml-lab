@@ -57,7 +57,12 @@ class DecisionTree:
             gain = parent_gini - weighted[i]
             if best is None or gain > best[0]:
                 pos = np.where(diff)[0][i]
-                threshold = (Xs[pos] + Xs[pos + 1]) / 2.0
+                low, high = Xs[pos], Xs[pos + 1]
+                # Halve first to avoid overflow. If rounding hits the upper
+                # endpoint, use the lower one so <= keeps the scored partition.
+                threshold = low / 2.0 + high / 2.0
+                if not low <= threshold < high:
+                    threshold = low
                 best = (gain, f, threshold)
         return best
 
