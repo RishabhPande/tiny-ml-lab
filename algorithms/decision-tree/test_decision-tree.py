@@ -47,3 +47,24 @@ def test_breaks():
     test_acc = accuracy(y_test, tree.predict(X_test))
     assert train_acc > 0.99
     assert train_acc - test_acc > 0.10
+
+
+def test_split_between_large_finite_values():
+    # Adding the two endpoints before dividing overflows float64.
+    low, high = 1.2e308, 1.6e308
+    X = np.array([[low], [high]])
+    with np.errstate(over="raise"):
+        tree = DecisionTree(max_depth=1).fit(X, [0, 1])
+
+    assert low < tree.tree_.threshold < high
+    np.testing.assert_array_equal(tree.predict(X), [0, 1])
+
+
+def test_split_when_midpoint_rounds_to_upper_endpoint():
+    high = 1.0
+    low = np.nextafter(high, -np.inf)
+    X = np.array([[low], [high]])
+    tree = DecisionTree(max_depth=1).fit(X, [0, 1])
+
+    assert tree.tree_.threshold == low
+    np.testing.assert_array_equal(tree.predict(X), [0, 1])
