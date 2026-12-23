@@ -98,3 +98,20 @@ def test_all_constant_features_remain_a_leaf():
     assert all(tree.feature is None and tree.size == 16
                for tree in forest.trees)
     assert np.array_equal(forest.anomaly_score(x), np.full(16, 0.5))
+
+
+def test_batch_paths_preserve_row_order_and_leaf_corrections():
+    leaf = _impl._Node
+    forest = IsolationForest()
+    forest.trees = [
+        leaf(3, feature=0, split=2.0, left=leaf(1), right=leaf(2)),
+        leaf(3, feature=1, split=0.0, left=leaf(2), right=leaf(1)),
+    ]
+    X = np.array([[3.0, -1.0], [1.0, 1.0], [2.0, 0.0], [3.0, -1.0]])
+    # Split equality routes right. A two-point leaf adds one to its depth.
+    np.testing.assert_array_equal(forest.average_path_length(X), [2, 1, 1.5, 2])
+
+
+def test_empty_scoring_batch_returns_empty_vector():
+    forest = IsolationForest(n_trees=2).fit(np.array([[0.0], [1.0]]))
+    assert forest.anomaly_score(np.empty((0, 1))).shape == (0,)
