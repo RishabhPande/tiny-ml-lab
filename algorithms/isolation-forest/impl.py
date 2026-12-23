@@ -120,21 +120,28 @@ class IsolationForest:
             self.trees.append(self._build(x[idx], 0, max_depth, rng))
         return self
 
-    def _path_length(self, point, node, depth=0):
+    def _add_paths(self, x, node, rows, depth, totals):
+        if not rows.size:
+            return
         if node.feature is None:
-            return depth + expected_path_length(node.size)
-        if point[node.feature] < node.split:
-            return self._path_length(point, node.left, depth + 1)
-        return self._path_length(point, node.right, depth + 1)
+            totals[rows] += depth + expected_path_length(node.size)
+            return
+        goes_left = x[rows, node.feature] < node.split
+        self._add_paths(x, node.left, rows[goes_left], depth + 1, totals)
+        self._add_paths(x, node.right, rows[~goes_left], depth + 1, totals)
 
     def average_path_length(self, x):
-        """Mean path length over all trees, one value per row."""
+        """Mean path length over all trees, one value per row.
+
+        Route groups of rows together and accumulate directly into
+        one vector instead of storing every row-tree pair.
+        """
         x = np.asarray(x, dtype=float)
-        paths = np.array([
-            [self._path_length(point, tree) for tree in self.trees]
-            for point in x
-        ])
-        return paths.mean(axis=1)
+        totals = np.zeros(len(x))
+        rows = np.arange(len(x))
+        for tree in self.trees:
+            self._add_paths(x, tree, rows, 0, totals)
+        return totals / len(self.trees)
 
     def anomaly_score(self, x):
         """Score in (0, 1) per row, higher means more anomalous.
