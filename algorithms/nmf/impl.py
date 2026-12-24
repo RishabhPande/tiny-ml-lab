@@ -49,7 +49,11 @@ def relative_error(X, X_hat):
     """
     X = np.asarray(X, dtype=float)
     X_hat = np.asarray(X_hat, dtype=float)
-    return float(np.linalg.norm(X - X_hat) / np.linalg.norm(X))
+    scale = np.max(np.abs(X), initial=0.0)
+    if scale == 0.0:
+        return 0.0 if np.all(X_hat == 0) else np.inf
+    X = X / scale
+    return float(np.linalg.norm(X - X_hat / scale) / np.linalg.norm(X))
 
 
 class NMF:
@@ -76,8 +80,17 @@ class NMF:
             raise ValueError("NMF needs a non-negative matrix")
         n_samples, n_features = X.shape
         r = self.n_components
+        data_scale = X.max(initial=0.0)
+        if data_scale == 0.0:
+            self.W_ = np.zeros((n_samples, r))
+            self.H_ = np.zeros((r, n_features))
+            self.reconstruction_error_ = 0.0
+            return self
+        # Keep the products and the fixed denominator guard in the same
+        # numerical range regardless of the units of the original data.
+        X = X / data_scale
         rng = np.random.default_rng(self.seed)
-        scale = np.sqrt(X.mean() / r) if X.mean() > 0 else 1.0
+        scale = np.sqrt(X.mean() / r)
         W = rng.random((n_samples, r)) * scale + 0.1 * scale
         H = rng.random((r, n_features)) * scale + 0.1 * scale
         eps = 1e-10
@@ -90,8 +103,8 @@ class NMF:
                 prev = err
                 break
             prev = err
-        self.W_ = W
-        self.H_ = H
+        self.W_ = W * np.sqrt(data_scale)
+        self.H_ = H * np.sqrt(data_scale)
         self.reconstruction_error_ = prev
         return self
 
