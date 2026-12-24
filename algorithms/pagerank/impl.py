@@ -22,9 +22,9 @@ class PageRank:
     """Random-surfer ranking by power iteration.
 
     The surfer follows a random outlink with probability `damping`
-    and jumps to a uniformly random page otherwise. Dangling pages
-    (no outlinks) are treated as linking to every page, so rank
-    never leaks out of the graph. With damping 1.0 there is no
+    and jumps by a supplied page distribution (uniform by default)
+    otherwise. Dangling pages (no outlinks) use the same distribution,
+    so rank never leaks out of the graph. With damping 1.0 there is no
     random jump, and rank can get trapped in a closed loop of
     pages that never link out: see test_breaks.
     """
@@ -38,9 +38,9 @@ class PageRank:
         self.max_iter = max_iter
         self.tol = tol
 
-    def _transition(self, adj):
+    def _transition(self, adj, jump):
         """Column-stochastic matrix: column i spreads page i's rank
-        over its outlinks, or uniformly when page i is dangling."""
+        over its outlinks, or follows jump when page i is dangling."""
         n = adj.shape[0]
         out_degree = adj.sum(axis=1)
         trans = np.zeros((n, n), dtype=float)
@@ -48,12 +48,14 @@ class PageRank:
             if out_degree[i] > 0:
                 trans[:, i] = adj[i] / out_degree[i]
             else:
-                trans[:, i] = 1.0 / n
+                trans[:, i] = jump
         return trans
 
-    def fit(self, adj):
+    def fit(self, adj, *, personalization=None):
         """Rank the pages in adjacency matrix adj.
 
+        Optional personalization gives nonnegative weights, one per
+        page, for both random jumps and visits to dangling pages.
         Sets ranks_ (sums to 1), n_iter_ (iterations run), and
         converged_ (whether the rank change fell below tol).
         """
@@ -63,9 +65,20 @@ class PageRank:
         if np.any(adj < 0):
             raise ValueError("adj must not contain negative entries")
         n = adj.shape[0]
-        trans = self._transition(adj)
+        if n == 0:
+            raise ValueError("adj must contain at least one page")
         ranks = np.full(n, 1.0 / n)
-        teleport = (1.0 - self.damping) / n
+        jump = ranks
+        if personalization is not None:
+            weights = np.asarray(personalization, dtype=float)
+            if (weights.shape != (n,) or not np.all(np.isfinite(weights))
+                    or np.any(weights < 0) or not np.any(weights > 0)):
+                raise ValueError("personalization needs one finite nonnegative "
+                                 "weight per page, with some positive weight")
+            jump = weights / weights.max()
+            jump /= jump.sum()
+        trans = self._transition(adj, jump)
+        teleport = (1.0 - self.damping) * jump
         self.n_iter_ = 0
         self.converged_ = False
         for it in range(1, self.max_iter + 1):

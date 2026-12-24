@@ -64,3 +64,27 @@ def test_reports_convergence_on_last_allowed_iteration():
     model = PageRank(max_iter=1).fit(adj)
     assert model.n_iter_ == 1
     assert model.converged_
+
+
+def test_personalization_redirects_dangling_rank():
+    # All jumps return to page 0, so at equilibrium rank[1] = d * rank[0].
+    adj = adjacency_from_edges(2, [(0, 1)])
+    model = PageRank(damping=0.5, tol=1e-12).fit(adj, personalization=[4, 0])
+    assert model.converged_
+    np.testing.assert_allclose(model.ranks_, [2 / 3, 1 / 3], atol=1e-12)
+
+
+def test_personalization_normalizes_weights_without_overflow():
+    # With no edges, both terms in the update use the same jump weights.
+    adj = adjacency_from_edges(3, [])
+    with np.errstate(over="raise"):
+        model = PageRank().fit(adj, personalization=[1.6e308, 0.8e308, 0])
+    np.testing.assert_allclose(model.ranks_, [2 / 3, 1 / 3, 0])
+
+
+def test_uniform_personalization_preserves_default_ranks():
+    adj = adjacency_from_edges(3, [(0, 1), (1, 2)])
+    default = PageRank().fit(adj)
+    explicit = PageRank().fit(adj, personalization=[1, 1, 1])
+    np.testing.assert_array_equal(default.ranks_, explicit.ranks_)
+    assert default.n_iter_ == explicit.n_iter_
