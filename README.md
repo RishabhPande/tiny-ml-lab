@@ -123,6 +123,7 @@ workbook output or exception details. No extra dependencies are needed.
 | 62 | [MinHash](algorithms/minhash/) | Smallest hashes that guess how much two sets overlap, and why a 4 hash signature can read a faint overlap as five times too big |
 | 63 | [Reservoir Sampling](algorithms/reservoir-sampling/) | A uniform sample of a stream of unknown length kept in one pass, and why a reservoir of 10 can miss a 1 percent slice entirely |
 | 64 | [Conformal Prediction](algorithms/conformal-prediction/) | Intervals with a coverage promise from calibration residuals, and why the promise dies when the process shifts |
+| 65 | [Local Outlier Factor](algorithms/local-outlier-factor/) | Density compared with the nearest neighbours only, and why a tight group far away reads as normal |
 
 ## 💥 Where they break
 
