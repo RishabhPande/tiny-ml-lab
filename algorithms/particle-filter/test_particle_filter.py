@@ -73,3 +73,24 @@ def test_breaks():
     loose_est = loose.track(measured)
     loose_err = np.sqrt(np.sum((loose_est - truth) ** 2, axis=1))
     assert float(loose_err[32:45].mean()) < 1.0
+
+
+def test_weights_keep_earlier_evidence_without_resampling():
+    n, seed, measurement_std = 20, 7, 5.0
+    measurements = np.array([[0.0, 0.0], [1.0, -1.0]])
+    rng = np.random.default_rng(seed)
+    initial = np.column_stack([rng.normal(scale=0.5, size=n) for _ in range(2)])
+    velocities = np.column_stack([rng.normal(size=n) for _ in range(2)])
+    weights = np.ones(n)
+    expected = []
+    for step, z in enumerate(measurements, start=1):
+        positions = initial + step * velocities
+        squared_distance = ((positions - z) ** 2).sum(axis=1)
+        weights *= np.exp(-squared_distance / (2 * measurement_std ** 2))
+        normalized = weights / weights.sum()
+        assert 1.0 / np.sum(normalized ** 2) >= n / 2
+        expected.append(normalized @ positions)
+
+    tracker = ParticleFilter(n_particles=n, process_noise=0.0,
+                             measurement_std=measurement_std, seed=seed)
+    np.testing.assert_allclose(tracker.track(measurements), expected, atol=1e-14)

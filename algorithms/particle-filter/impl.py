@@ -110,7 +110,7 @@ class ParticleFilter:
         particles[:, 1] = Z[0, 1] + rng.normal(scale=0.5, size=n)
         particles[:, 2] = rng.normal(scale=1.0, size=n)
         particles[:, 3] = rng.normal(scale=1.0, size=n)
-        weights = np.full(n, 1.0 / n)
+        log_w = np.zeros(n)
 
         estimates = []
         for z in Z:
@@ -124,11 +124,11 @@ class ParticleFilter:
             particles[:, 3] += rng.normal(
                 scale=self.process_noise, size=n
             )
-            # Weight: Gaussian likelihood of the measurement
-            # under each particle's position.
+            # Update the existing weight with the Gaussian likelihood.
+            # Keep relative log weights until the next resampling.
             diff = particles[:, :2] - z
             dist2 = np.sum(diff ** 2, axis=1)
-            log_w = -0.5 * dist2 / self.measurement_std ** 2
+            log_w -= 0.5 * dist2 / self.measurement_std ** 2
             log_w -= log_w.max()
             weights = np.exp(log_w)
             weights /= weights.sum()
@@ -147,7 +147,7 @@ class ParticleFilter:
                 indexes = np.searchsorted(cumulative, positions)
                 indexes = np.clip(indexes, 0, n - 1)
                 particles = particles[indexes]
-                weights = np.full(n, 1.0 / n)
+                log_w = np.zeros(n)
         self.particles_ = particles
         return np.array(estimates)
 
