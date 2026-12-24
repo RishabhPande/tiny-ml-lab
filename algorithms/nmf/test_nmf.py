@@ -61,3 +61,25 @@ def test_breaks():
     W4, H4 = full.fit_transform(X)
     full_err = relative_error(X, W4 @ H4)
     assert low_err > 10 * full_err
+
+
+def test_zero_matrix_reconstructs_without_nan():
+    X = np.zeros((4, 3))
+    with np.errstate(divide="raise", invalid="raise"):
+        model = NMF(n_components=2).fit(X)
+    np.testing.assert_array_equal(model.transform(X), X)
+    assert model.reconstruction_error_ == 0.0
+    assert relative_error(X, np.ones_like(X)) == np.inf
+
+
+def test_factorization_is_stable_across_data_scales():
+    X, _, _ = make_low_rank_data(seed=4, n_samples=20, n_features=10, rank=3)
+    base = NMF(n_components=3, max_iter=150).fit(X)
+    for scale in (1e-150, 1e150):
+        scaled = X * scale
+        with np.errstate(over="raise", divide="raise", invalid="raise"):
+            model = NMF(n_components=3, max_iter=150).fit(scaled)
+            rebuilt = model.transform(scaled)
+            error = relative_error(scaled, rebuilt)
+        np.testing.assert_allclose(rebuilt / scale, base.transform(X), rtol=1e-12)
+        np.testing.assert_allclose(error, base.reconstruction_error_, rtol=1e-12)
