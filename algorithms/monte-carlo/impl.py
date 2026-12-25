@@ -20,7 +20,7 @@ learning only from finished episodes is total: an episode
 that never ends has no return, ever. Point the policy up in
 every cell of the demo grid and the agent walks to the top
 row and bumps the wall there forever. Episode after episode
-is cut off at the step limit and thrown away, because a
+is cut off on repetition or at the step limit, because a
 partial episode has no return to average, and after hundreds
 of episodes every value is still exactly zero. No bug, no
 bad luck: a method that learns from complete episodes alone
@@ -76,8 +76,9 @@ def monte_carlo(rewards, terminals, policy, gamma=0.9,
     out of steps. An episode that reaches a terminal has its
     returns worked out backwards, and the first visit to each
     state in it folds that state's return into a running mean.
-    An episode that runs out of steps is thrown away whole: a
-    partial episode has no return, so it teaches nothing.
+    A repeated state proves the deterministic policy is stuck
+    in a loop. Discard those episodes and ones that run out of
+    steps without learning from their partial returns.
     Terminal states keep a value of 0.
     """
     rewards, terminals, policy, gamma = _validate(
@@ -95,34 +96,24 @@ def monte_carlo(rewards, terminals, policy, gamma=0.9,
     counts = np.zeros(rewards.shape, dtype=int)
     for _ in range(int(episodes)):
         state = live[int(rng.integers(len(live)))]
-        states = [state]
-        collected = []
-        finished = False
-        for _ in range(int(max_steps)):
-            landed = next_state(state, int(policy[state]),
-                                rewards.shape)
-            collected.append(float(rewards[landed]))
-            states.append(landed)
-            state = landed
-            if terminals[landed]:
-                finished = True
-                break
-        if not finished:
-            continue
-        returns = [0.0] * len(collected)
-        running = 0.0
-        for i in range(len(collected) - 1, -1, -1):
-            running = collected[i] + gamma * running
-            returns[i] = running
+        path = []
         seen = set()
-        for i, visited in enumerate(states[:-1]):
-            if visited in seen:
-                continue
-            seen.add(visited)
+        for _ in range(int(max_steps)):
+            if state in seen:
+                break   # A deterministic policy cannot escape a repeat.
+            seen.add(state)
+            landed = next_state(state, int(policy[state]), rewards.shape)
+            path.append((state, float(rewards[landed])))
+            state = landed
+            if terminals[state]:
+                break
+        if not terminals[state]:
+            continue
+        running = 0.0
+        for visited, reward in reversed(path):
+            running = reward + gamma * running
             counts[visited] += 1
-            values[visited] += (
-                returns[i] - values[visited]
-            ) / counts[visited]
+            values[visited] += (running - values[visited]) / counts[visited]
     values[terminals] = 0.0
     return values
 
