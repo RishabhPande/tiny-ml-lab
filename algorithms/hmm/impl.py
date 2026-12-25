@@ -42,12 +42,17 @@ class HiddenMarkovModel:
                                                          self.n_symbols)))
 
     def _forward(self, obs):
-        """Scaled forward pass. Returns alpha, scales, log-likelihood."""
+        """Scaled forward pass. Returns alpha, scales, log-likelihood.
+
+        The log-likelihood is -inf when the model gives the sequence
+        zero probability.
+        """
         T = len(obs)
         alpha = np.zeros((T, self.n_states))
         alpha[0] = self.startprob_ * self.emissionprob_[:, obs[0]]
         scale = np.zeros(T)
         scale[0] = alpha[0].sum()
+        impossible = scale[0] == 0
         if scale[0] == 0:
             scale[0] = 1.0
         alpha[0] /= scale[0]
@@ -55,9 +60,10 @@ class HiddenMarkovModel:
             alpha[t] = (alpha[t - 1] @ self.transmat_) * self.emissionprob_[:, obs[t]]
             scale[t] = alpha[t].sum()
             if scale[t] == 0:
+                impossible = True
                 scale[t] = 1.0
             alpha[t] /= scale[t]
-        loglik = float(np.sum(np.log(scale)))
+        loglik = -np.inf if impossible else float(np.sum(np.log(scale)))
         return alpha, scale, loglik
 
     def _backward(self, obs, scale):
