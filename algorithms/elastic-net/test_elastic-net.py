@@ -88,3 +88,27 @@ def test_rejects_bad_input():
         pass
     else:
         raise AssertionError("expected ValueError for mismatched lengths")
+
+
+def test_standardized_fit_is_invariant_to_units():
+    X, y, _ = make_tiny_units(seed=0)
+    X_test, y_test, _ = make_tiny_units(seed=99)
+    units = np.array([100.0, 0.1, 10.0, 0.25])
+    original = ElasticNet(standardize=True).fit(X, y)
+    rescaled = ElasticNet(standardize=True).fit(X * units, y)
+
+    assert original.score(X_test, y_test) > 0.95
+    np.testing.assert_allclose(original.coef_, rescaled.coef_ * units)
+    np.testing.assert_allclose(original.intercept_, rescaled.intercept_)
+    np.testing.assert_allclose(original.predict(X_test),
+                               rescaled.predict(X_test * units))
+
+
+def test_standardization_leaves_constant_feature_to_intercept():
+    X = np.array([[4.0, 0.0], [4.0, 1.0], [4.0, 2.0]])
+    y = np.array([1.0, 3.0, 5.0])
+    with np.errstate(divide="raise", invalid="raise"):
+        model = ElasticNet(alpha=0, standardize=True).fit(X, y)
+    np.testing.assert_allclose(model.coef_, [0.0, 2.0])
+    np.testing.assert_allclose(model.intercept_, 1.0)
+    np.testing.assert_allclose(model.predict(X), y)

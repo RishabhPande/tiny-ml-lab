@@ -83,14 +83,14 @@ class ElasticNet:
         + 0.5 * alpha * (1 - l1_ratio) * ||w||^2.
     fit centers X and y, sweeps the coordinates on the centered
     data, and recovers the intercept from the means. Features
-    are used exactly as given, with no rescaling, so the penalty
-    treats a coefficient of 300 the same whatever units the
-    feature was recorded in. That choice is the point of the
-    break-it demo below.
+    are used as given by default, so their units affect the penalty.
+    Set standardize=True to apply the penalty in units of training
+    standard deviations. The fitted coefficients and predictions
+    still use the original feature units.
     """
 
     def __init__(self, alpha=0.1, l1_ratio=0.5, max_iter=1000,
-                 tol=1e-6):
+                 tol=1e-6, *, standardize=False):
         if alpha < 0:
             raise ValueError("alpha must not be negative")
         if not 0.0 <= l1_ratio <= 1.0:
@@ -103,6 +103,7 @@ class ElasticNet:
         self.l1_ratio = l1_ratio
         self.max_iter = max_iter
         self.tol = tol
+        self.standardize = standardize
         self.coef_ = None
         self.intercept_ = 0.0
         self.n_iter_ = 0
@@ -122,6 +123,10 @@ class ElasticNet:
         y_mean = y.mean()
         Xc = X - x_mean
         yc = y - y_mean
+        if self.standardize:
+            scale = Xc.std(axis=0)
+            scale = np.where(scale > 0, scale, 1.0)
+            Xc = Xc / scale
         col_sq = np.sum(Xc ** 2, axis=0) / n
         l1 = self.alpha * self.l1_ratio
         l2 = self.alpha * (1.0 - self.l1_ratio)
@@ -145,8 +150,8 @@ class ElasticNet:
             self.n_iter_ = it
             if np.max(np.abs(w - w_old)) < self.tol:
                 break
-        self.coef_ = w
-        self.intercept_ = float(y_mean - x_mean @ w)
+        self.coef_ = w / scale if self.standardize else w
+        self.intercept_ = float(y_mean - x_mean @ self.coef_)
         return self
 
     def predict(self, X):
