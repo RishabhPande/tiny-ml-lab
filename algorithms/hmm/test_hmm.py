@@ -50,3 +50,22 @@ def test_breaks():
     model = HiddenMarkovModel(n_states=2, n_symbols=3, n_iter=100, seed=0)
     model.fit(obs)
     assert _viterbi_accuracy(states, model.predict(obs)) < 0.7
+
+
+def test_impossible_sequence_scores_minus_infinity():
+    model = HiddenMarkovModel(n_states=2, n_symbols=3)
+    model.startprob_ = np.array([1.0, 0.0])
+    model.transmat_ = np.array([[0.0, 1.0], [1.0, 0.0]])
+    model.emissionprob_ = np.array([[0.5, 0.5, 0.0], [0.5, 0.5, 0.0]])
+
+    np.testing.assert_allclose(model.score([0, 1, 0]), 3 * np.log(0.5))
+    for obs in ([2, 0, 1], [0, 2, 1], [0, 1, 2]):
+        assert model.score(obs) == -np.inf
+
+
+def test_symbol_never_seen_in_training_is_not_scored_as_likely():
+    obs = np.array([0, 1, 0, 0, 1, 1, 0, 1] * 5)
+    model = HiddenMarkovModel(n_states=2, n_symbols=3, n_iter=20).fit(obs)
+
+    assert np.isfinite(model.score(obs))
+    assert model.score([0, 1, 2, 0]) == -np.inf
