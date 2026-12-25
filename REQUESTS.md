@@ -64,6 +64,7 @@ algorithm with clearly more votes jumps the queue.
 - [x] reservoir-sampling
 - [x] conformal-prediction
 - [x] local-outlier-factor
+- [x] apriori
 
 ## How voting works
 

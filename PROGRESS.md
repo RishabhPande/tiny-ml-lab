@@ -71,6 +71,7 @@ yourself, then peek at `impl.py` if you get stuck.
 - [ ] Day 63: reservoir-sampling
 - [ ] Day 64: conformal-prediction
 - [ ] Day 65: local-outlier-factor
+- [ ] Day 66: apriori
 
 ## How to use this file
 
