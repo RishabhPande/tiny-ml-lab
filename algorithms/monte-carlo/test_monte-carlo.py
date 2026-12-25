@@ -47,8 +47,8 @@ def test_breaks():
 
     Point the policy up in every live cell and the agent walks
     to the top row and bumps the wall there. No episode ever
-    reaches a terminal cell, so every episode is cut off at
-    the step limit and thrown away whole, because a partial
+    reaches a terminal cell, so every episode is cut off
+    when it repeats or hits the step limit, because a partial
     episode has no return to average. After hundreds of
     episodes every value is still exactly 0. The same method
     on the same grid under a policy that does finish reaches
@@ -121,3 +121,21 @@ def test_reproducible_and_validated():
         except ValueError:
             continue
         raise AssertionError("expected ValueError")
+
+
+def test_repeated_state_ends_deterministic_episode_early(monkeypatch):
+    rewards = np.array([[3.0, 5.0, 9.0]])
+    terminals = np.array([[False, False, True]])
+    policy = np.array([[3, 2, -1]])  # The two live states send each other back.
+    raw_next_state = _impl.next_state
+    transitions = 0
+
+    def count_step(*args):
+        nonlocal transitions
+        transitions += 1
+        return raw_next_state(*args)
+
+    monkeypatch.setattr(_impl, 'next_state', count_step)
+    result = monte_carlo(rewards, terminals, policy, episodes=12, max_steps=500)
+    np.testing.assert_array_equal(result, np.zeros_like(rewards))
+    assert transitions == 24
