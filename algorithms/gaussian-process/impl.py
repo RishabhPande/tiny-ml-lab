@@ -78,9 +78,14 @@ class GaussianProcessRegressor:
     decomposition (a small jitter keeps the factorisation
     stable). predict solves against that factor to return the
     posterior mean and standard deviation at each test point.
+
+    The prior mean is zero by default, so predictions far from
+    the data return to zero. Set center_y=True to use the
+    training target mean as the prior mean instead.
     """
 
-    def __init__(self, length_scale=1.0, signal_std=1.0, noise_std=0.1):
+    def __init__(self, length_scale=1.0, signal_std=1.0, noise_std=0.1,
+                 *, center_y=False):
         if length_scale <= 0:
             raise ValueError("length_scale must be positive")
         if signal_std <= 0:
@@ -90,17 +95,19 @@ class GaussianProcessRegressor:
         self.length_scale = length_scale
         self.signal_std = signal_std
         self.noise_std = noise_std
+        self.center_y = center_y
 
     def fit(self, X, y):
         X = np.asarray(X, dtype=float)
         y = np.asarray(y, dtype=float)
         self.X_train_ = X
         self.y_train_ = y
+        self.y_mean_ = float(y.mean()) if self.center_y else 0.0
         K = rbf_kernel(X, X, self.length_scale, self.signal_std)
         K[np.diag_indices_from(K)] += self.noise_std ** 2 + 1e-10
         self.L_ = np.linalg.cholesky(K)
         self.alpha_ = np.linalg.solve(
-            self.L_.T, np.linalg.solve(self.L_, y)
+            self.L_.T, np.linalg.solve(self.L_, y - self.y_mean_)
         )
         return self
 
@@ -110,7 +117,7 @@ class GaussianProcessRegressor:
         K_star = rbf_kernel(
             self.X_train_, X, self.length_scale, self.signal_std
         )
-        mean = K_star.T @ self.alpha_
+        mean = K_star.T @ self.alpha_ + self.y_mean_
         V = np.linalg.solve(self.L_, K_star)
         var = self.signal_std ** 2 - np.sum(V ** 2, axis=0)
         std = np.sqrt(np.maximum(var, 0.0))
