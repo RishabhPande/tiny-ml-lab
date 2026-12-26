@@ -75,3 +75,24 @@ def test_gaussian_process_prediction_is_translation_invariant():
     expected = GaussianProcessRegressor().fit(train, y).predict(query)
     shifted = GaussianProcessRegressor().fit(train + 1e9, y).predict(query + 1e9)
     np.testing.assert_allclose(shifted, expected, atol=1e-12)
+
+
+def test_centered_targets_follow_a_shift_in_the_target():
+    X_train, y_train, X_test, y_test = make_wave(seed=0)
+    query = np.vstack([X_test, [[100.0]]])
+    base = GaussianProcessRegressor(center_y=True).fit(X_train, y_train)
+    shifted = GaussianProcessRegressor(center_y=True).fit(X_train, y_train + 50.0)
+    mean, std = base.predict(query)
+    shifted_mean, shifted_std = shifted.predict(query)
+
+    np.testing.assert_allclose(shifted_mean, mean + 50.0, atol=1e-8)
+    np.testing.assert_allclose(shifted_std, std)
+    assert r2_score(y_test + 50.0, shifted_mean[:-1]) > 0.95
+    np.testing.assert_allclose(shifted_mean[-1], y_train.mean() + 50.0)
+
+
+def test_default_prior_mean_stays_zero():
+    X_train, y_train, _, _ = make_wave(seed=0)
+    model = GaussianProcessRegressor().fit(X_train, y_train + 50.0)
+    far_mean, _ = model.predict(np.array([[100.0]]))
+    np.testing.assert_allclose(far_mean, 0.0, atol=1e-12)
