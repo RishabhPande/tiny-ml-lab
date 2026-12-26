@@ -8,7 +8,9 @@ matrix from the spread around each class mean and a between-class
 scatter matrix from how the means spread around the overall mean,
 then solves for the directions that maximize the ratio of the two.
 Points are classified by the nearest class centroid in the
-projected space. Because only means and a shared spread enter the
+projected space, with distance measured in units of the pooled
+within-class spread, so a noisy direction does not drown out a
+tight one. Because only means and a shared spread enter the
 math, LDA is fast, stable, and blind to any difference that leaves
 the means in the same place.
 

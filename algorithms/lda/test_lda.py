@@ -55,3 +55,32 @@ def test_breaks():
     radius_acc = float(np.mean(by_radius == y))
     assert radius_acc > 0.75
     assert radius_acc > acc + 0.15
+
+
+def _uneven_noise(seed, n_per_class=300):
+    """Three classes: one feature is tight, the other very noisy."""
+    rng = np.random.default_rng(seed)
+    means = np.array([[0.0, 0.0], [2.0, 0.0], [0.0, 20.0]])
+    X = np.vstack([rng.normal(m, [0.3, 8.0], (n_per_class, 2))
+                   for m in means])
+    return X, np.repeat(np.arange(3), n_per_class)
+
+
+def test_noisy_direction_does_not_drown_out_a_tight_one():
+    X, y = _uneven_noise(seed=0)
+    X_test, y_test = _uneven_noise(seed=1)
+    model = LDA(n_components=2).fit(X, y)
+
+    assert model.score(X_test, y_test) > 0.92
+
+
+def test_predictions_do_not_depend_on_feature_units():
+    X, y = _uneven_noise(seed=0)
+    X_test, _ = _uneven_noise(seed=1)
+    units = np.array([100.0, 0.1])
+
+    original = LDA(n_components=2).fit(X, y)
+    rescaled = LDA(n_components=2).fit(X * units, y)
+
+    np.testing.assert_array_equal(original.predict(X_test),
+                                  rescaled.predict(X_test * units))
