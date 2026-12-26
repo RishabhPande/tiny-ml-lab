@@ -59,62 +59,6 @@ workbook output or exception details. No extra dependencies are needed.
 
 | Day | Algorithm | One-liner |
 | --- | --- | --- |
-| 1 | [Linear Regression](algorithms/linear-regression/) | Closed-form least squares, and how one outlier bends it |
-| 2 | [K-Means](algorithms/kmeans/) | Lloyd's algorithm, and why it fails on rings |
-| 3 | [K-Nearest Neighbors](algorithms/knn/) | Majority vote by distance, and the curse of noisy dimensions |
-| 4 | [Gaussian Naive Bayes](algorithms/naive-bayes/) | Independent-feature classification, and what duplicated features do to it |
-| 5 | [Decision Tree](algorithms/decision-tree/) | CART-style splits, and how an unlimited tree memorizes noise |
-| 6 | [PCA](algorithms/pca/) | Eigendecomposition, and why it cannot see a circle |
-| 7 | [Tiny Neural Net](algorithms/tiny-nn/) | A numpy MLP that solves XOR, and why scaling matters |
-| 8 | [Logistic Regression](algorithms/logistic-regression/) | Gradient descent on log loss, and why a straight line cannot solve XOR |
-| 9 | [Random Forest](algorithms/random-forest/) | Bagged trees with random feature subsets, and how majority vote erases a rare class |
-| 10 | [DBSCAN](algorithms/dbscan/) | Density clustering, and why one radius cannot handle varying densities |
-| 11 | [Gradient Boosting](algorithms/gradient-boosting/) | Stumps fit to residuals, and why trees cannot extrapolate |
-| 12 | [PageRank](algorithms/pagerank/) | Random-surfer ranking, and why a closed loop traps all the rank |
-| 13 | [Support Vector Machine](algorithms/svm/) | Maximum-margin linear classifier, and why a straight boundary cannot solve XOR |
-| 14 | [Gaussian Mixture Model](algorithms/gmm/) | Soft clustering by EM, and why overlapping blobs cannot be told apart |
-| 15 | [Hidden Markov Model](algorithms/hmm/) | Baum-Welch and Viterbi decoding, and why identical emissions hide the state |
-| 16 | [Attention](algorithms/attention/) | Scaled dot-product self-attention, and why identical keys collapse it to a mean |
-| 17 | [LoRA](algorithms/lora/) | Low-rank adapters on a frozen layer, and why a rank-1 update cannot fix a full-rank task |
-| 18 | [RAG Retriever](algorithms/rag-retriever/) | TF-IDF cosine retrieval, and why synonyms it never saw return nothing |
-| 19 | [Autoencoder](algorithms/autoencoder/) | A tiny MLP that compresses and rebuilds, and why a 1D bottleneck cannot hold a circle |
-| 20 | [Q-Learning](algorithms/q-learning/) | Tabular Q-learning on a gridworld, and why a myopic agent never finds a delayed reward |
-| 21 | [Isolation Forest](algorithms/isolation-forest/) | Random splits that isolate outliers fast, and why a tight cluster of anomalies hides itself |
-| 22 | [Perceptron](algorithms/perceptron/) | The original linear learner, and why it never settles on XOR |
-| 23 | [AdaBoost](algorithms/adaboost/) | Boosted stumps that correct each other, and why label noise turns the reweighting against it |
-| 24 | [Ridge Regression](algorithms/ridge-regression/) | L2-penalized least squares that tames collinear features, and why too much penalty erases the signal |
-| 25 | [Lasso Regression](algorithms/lasso-regression/) | L1-penalized least squares that zeroes useless features, and why it hands a shared effect to one twin feature |
-| 26 | [Elastic Net](algorithms/elastic-net/) | L1 and L2 penalties mixed, and why a feature recorded in tiny units gets priced out and deleted |
-| 27 | [Hierarchical Clustering](algorithms/hierarchical-clustering/) | Agglomerative merging bottom up, and why a thin chain of points joins two far apart clusters |
-| 28 | [Spectral Clustering](algorithms/spectral-clustering/) | Eigenvectors of the graph Laplacian, and why a tiny sigma dissolves the graph it clusters |
-| 29 | [t-SNE](algorithms/tsne/) | A neighbor preserving map to 2D, and why the distances between clusters on the map mean nothing |
-| 30 | [Linear Discriminant Analysis](algorithms/lda/) | Projection that separates class means, and why classes with the same mean are invisible to it |
-| 31 | [Quadratic Discriminant Analysis](algorithms/qda/) | One Gaussian per class with its own covariance, and why a handful of points per class cannot pin that covariance down |
-| 32 | [Independent Component Analysis](algorithms/ica/) | FastICA unmixing by non-Gaussianity, and why Gaussian sources cannot be unmixed at all |
-| 33 | [Non-Negative Matrix Factorization](algorithms/nmf/) | Multiplicative updates that split a non-negative matrix into parts, and why too few parts cannot rebuild a higher-rank matrix |
-| 34 | [Mean Shift](algorithms/mean-shift/) | Walks uphill to density peaks, and why a window wider than the gap merges two clusters into one |
-| 35 | [Gaussian Process Regression](algorithms/gaussian-process/) | Kernel-weighted regression with error bars, and why a length scale wider than the data flattens the curve |
-| 36 | [Factor Analysis](algorithms/factor-analysis/) | A few hidden factors plus per-variable noise, and why one factor cannot stand in for two independent ones |
-| 37 | [Self-Organizing Map](algorithms/self-organizing-map/) | A grid of prototypes that unfolds over the data, and why one unit cannot stand in for three far apart clusters |
-| 38 | [Learning Vector Quantization](algorithms/learning-vector-quantization/) | Labelled prototypes that move toward their own class and away from the rest, and why one prototype cannot guard a split class |
-| 39 | [Kalman Filter](algorithms/kalman-filter/) | Recursive tracking that blends a motion model with noisy measurements, and why a near-frozen model cannot follow a sharp turn |
-| 40 | [Particle Filter](algorithms/particle-filter/) | A cloud of guesses that resamples toward the evidence, and why a cloud with no velocity jitter cannot turn |
-| 41 | [Genetic Algorithm](algorithms/genetic-algorithm/) | Evolution by selection, crossover and mutation, and why a mutation rate of one half turns every child into a coin toss |
-| 42 | [Simulated Annealing](algorithms/simulated-annealing/) | Hot random search that cools into a minimum, and why zero temperature traps it in the first local minimum it finds |
-| 43 | [Metropolis-Hastings](algorithms/metropolis-hastings/) | MCMC sampling from a score alone, and why tiny steps that are almost always accepted never cross between two bumps |
-| 44 | [Gibbs Sampling](algorithms/gibbs-sampling/) | One variable at a time from its conditional, and why near-perfect correlation makes the chain crawl |
-| 45 | [Hamiltonian Monte Carlo](algorithms/hamiltonian-monte-carlo/) | Gradient-guided leapfrog trips that nearly conserve energy, and why a step size of 2.5 rejects nearly every proposal and freezes the chain |
-| 46 | [Rejection Sampling](algorithms/rejection-sampling/) | Uniform proposals kept under an envelope, and why an envelope below the peak quietly flattens it |
-| 47 | [Importance Sampling](algorithms/importance-sampling/) | Rare-event estimates from a shifted proposal, and why a proposal that never visits the event reports exactly zero |
-| 48 | [Bootstrap](algorithms/bootstrap/) | Resampling with replacement to get error bars, and why it can never see past the largest value it was handed |
-| 49 | [Thompson Sampling](algorithms/thompson-sampling/) | Beta posteriors that learn the best arm, and why a confident posterior cannot notice when the arms swap |
-| 50 | [UCB](algorithms/ucb/) | Mean plus a confidence bonus that schedules exploration, and why one freak reward of 50 hijacks it for dozens of pulls |
-| 51 | [Epsilon-Greedy](algorithms/epsilon-greedy/) | Running means with a fixed random exploration rate, and why zero exploration locks it onto the first lucky arm forever |
-| 52 | [Value Iteration](algorithms/value-iteration/) | Bellman backups swept to the optimal policy, and why a discount of zero makes it blind past the next step |
-| 53 | [Policy Iteration](algorithms/policy-iteration/) | Exact policy evaluation and greedy improvement taking turns until no action looks better, and why a model that leaves out the pit certifies a policy that walks straight into it |
-| 54 | [SARSA](algorithms/sarsa/) | On-policy TD control from the action actually taken next, and why zero exploration learns exactly nothing |
-| 55 | [Monte Carlo](algorithms/monte-carlo/) | First-visit episode averaging, and why a policy that never ends an episode gives it nothing to average |
-| 56 | [Gradient Descent](algorithms/gradient-descent/) | Stepping against the gradient on the loss, and why a learning rate of 1.5 overshoots the bottom until the loss blows up |
 | 57 | [Matrix Factorization](algorithms/matrix-factorization/) | Alternating least squares on a ratings matrix, and why a user with no ratings gets the same zero prediction for every item |
 | 58 | [Locality-Sensitive Hashing](algorithms/locality-sensitive-hashing/) | Random hyperplanes that bucket near neighbors together, and why too many bits in one table shatter the buckets and hide the true neighbor |
 | 59 | [Bloom Filter](algorithms/bloom-filter/) | A bit array that never loses a member, and why a filter packed past its size says yes to everyone |
@@ -125,6 +69,10 @@ workbook output or exception details. No extra dependencies are needed.
 | 64 | [Conformal Prediction](algorithms/conformal-prediction/) | Intervals with a coverage promise from calibration residuals, and why the promise dies when the process shifts |
 | 65 | [Local Outlier Factor](algorithms/local-outlier-factor/) | Density compared with the nearest neighbours only, and why a tight group far away reads as normal |
 | 66 | [Apriori](algorithms/apriori/) | Frequent itemsets by downward closure pruning, and why a perfect rule about rare items is never even counted |
+
+Latest 10 of 66 days. Older days, 10 to a page:
+
+All days: [1-10](docs/days/page-1.md) · [11-20](docs/days/page-2.md) · [21-30](docs/days/page-3.md) · [31-40](docs/days/page-4.md) · [41-50](docs/days/page-5.md) · [51-60](docs/days/page-6.md) · [61-66](docs/days/page-7.md)
 
 ## 💥 Where they break
 
