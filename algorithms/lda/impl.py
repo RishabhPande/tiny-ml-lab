@@ -8,7 +8,7 @@ mean. The best projection directions solve the generalized eigen
 problem for inv(Sw) @ Sb: a direction scores high when the class
 means land far apart along it and the classes stay tight along it.
 Classification then uses the nearest class centroid in the projected
-space. Only class means and shared spread enter the math, so two
+space, with distance measured in units of within-class spread. Only class means and shared spread enter the math, so two
 classes with the same mean are invisible to it (numpy only).
 Run: python algorithms/lda/impl.py
 """
@@ -97,6 +97,14 @@ class LDA:
         norms[norms == 0.0] = 1.0
         self.components_ = chosen / norms
         self.centroids_ = self.transform(self.means_)
+        # Measure distance in units of within-class spread, so a
+        # noisy projected direction does not drown out a tight one.
+        if np.trace(Sw) > 0:
+            spread = self.components_ @ Sw_reg @ self.components_.T
+            spread /= max(len(X) - len(classes), 1)
+            self.precision_ = np.linalg.pinv(spread, hermitian=True)
+        else:
+            self.precision_ = np.eye(self.n_components_)
         return self
 
     def transform(self, X):
@@ -105,9 +113,14 @@ class LDA:
         return X @ self.components_.T
 
     def predict(self, X):
-        """Assign each row of X to its nearest projected centroid."""
+        """Assign each row of X to its nearest projected centroid.
+
+        Distance is Mahalanobis under the pooled within-class
+        covariance, with every class treated as equally likely.
+        """
         Z = self.transform(X)
-        dists = np.sum((Z[:, None, :] - self.centroids_[None, :, :]) ** 2, axis=2)
+        delta = Z[:, None, :] - self.centroids_[None, :, :]
+        dists = np.sum((delta @ self.precision_) * delta, axis=2)
         return self.classes_[np.argmin(dists, axis=1)]
 
     def score(self, X, y):

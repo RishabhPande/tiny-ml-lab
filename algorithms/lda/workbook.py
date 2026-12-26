@@ -36,7 +36,8 @@ class LDA:
 
     def predict(self, X):
         """TODO: project X, then return the class of the nearest
-        centroid for each row."""
+        centroid for each row. Measure distance with the inverse
+        of the pooled within-class covariance in that space."""
         raise NotImplementedError("TODO: implement predict")
 
 
