@@ -25,7 +25,8 @@ files:
 
 Then update two root files:
 
-5. Add one row to the days table in `README.md`.
+5. Add one row to the days table in `README.md`, then run
+   `python scripts/paginate_days.py` to keep the table at 10 rows.
 6. Add one checkbox row to [PROGRESS.md](PROGRESS.md).
 
 ## Rules
