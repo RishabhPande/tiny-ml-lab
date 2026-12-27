@@ -9,6 +9,10 @@
 
 One famous ML algorithm a day, each in a single file, numpy only, done in under 60 seconds. Every algorithm comes with two tests: one that proves it works, and one that breaks it, so you learn exactly where each method fails.
 
+![Four failure modes: K-Means on rings, PCA on a circle, logistic regression on XOR, least squares with an outlier](docs/failure-modes.png)
+
+*Four of the ten `test_breaks` tests, drawn from this repo's own `impl.py` files on the same synthetic data and seeds. Regenerate with `python docs/make_failure_gallery.py` (needs matplotlib; the algorithms stay numpy only).*
+
 This repo is work to do, not just code to read. Every folder has a `workbook.py` with TODO bodies: fill it in, run it to check yourself, then peek at `impl.py` if you get stuck.
 
 ## 🔁 How it works
@@ -73,12 +77,6 @@ workbook output or exception details. No extra dependencies are needed.
 Latest 10 of 66 days. Older days, 10 to a page:
 
 All days: [1-10](docs/days/page-1.md) · [11-20](docs/days/page-2.md) · [21-30](docs/days/page-3.md) · [31-40](docs/days/page-4.md) · [41-50](docs/days/page-5.md) · [51-60](docs/days/page-6.md) · [61-66](docs/days/page-7.md)
-
-## 💥 Where they break
-
-![Four failure modes: K-Means on rings, PCA on a circle, logistic regression on XOR, least squares with an outlier](docs/failure-modes.png)
-
-*Four of the ten `test_breaks` tests, drawn from this repo's own `impl.py` files on the same synthetic data and seeds. Regenerate with `python docs/make_failure_gallery.py` (needs matplotlib; the algorithms stay numpy only).*
 
 ## 📏 The rules
 
