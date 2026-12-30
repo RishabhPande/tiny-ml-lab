@@ -106,3 +106,16 @@ def test_breaks():
     assert tiny_est == 0.25
     assert tiny_est > 4 * truth
     assert good_est < 0.06
+
+
+def test_sketches_with_different_seeds_are_rejected():
+    # Identical sets hashed differently used to read as 0.0 similar.
+    a, b = MinHash(seed=1), MinHash(seed=2)
+    a.add_all(range(100))
+    b.add_all(range(100))
+    try:
+        a.jaccard(b)
+    except ValueError as err:
+        assert "seed" in str(err)
+    else:
+        raise AssertionError("different seeds must not be compared")
