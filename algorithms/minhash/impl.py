@@ -101,11 +101,15 @@ class MinHash:
         exactly the true similarity. Averaging that coin
         flip over num_perm hash functions gives the estimate.
         Two sketches can only be compared when they were
-        built with the same number of hash functions.
+        built with the same number of hash functions and the
+        same seed, so that they share the same hashes.
         """
         if other.num_perm != self.num_perm:
             raise ValueError(
                 "signatures need the same number of hashes")
+        if not np.array_equal(other.offsets, self.offsets):
+            raise ValueError(
+                "signatures need the same hash seed")
         if self.count == 0 or other.count == 0:
             raise ValueError("an empty set has no signature")
         return float(np.mean(self.signature == other.signature))
