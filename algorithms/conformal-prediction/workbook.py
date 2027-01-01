@@ -32,7 +32,7 @@ class SplitConformalRegressor:
     def calibrate(self, x, y):
         """TODO: take the absolute residuals of the line on
         the calibration split, sort them, and store the one
-        at rank ceil((n + 1) * (1 - alpha)), capped at n,
+        at rank ceil((n + 1) * (1 - alpha)), infinite past n,
         counting ranks from 1."""
         raise NotImplementedError("TODO: implement calibrate")
 
