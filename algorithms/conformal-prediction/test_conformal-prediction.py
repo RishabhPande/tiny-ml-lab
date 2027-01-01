@@ -108,3 +108,22 @@ def test_breaks():
     mean_miss = float(np.mean(np.abs(
         y_shift - model.predict(x_shift))))
     assert mean_miss > 5.0 * model.half_width_
+
+
+def test_too_few_calibration_points_widen_to_infinity():
+    """Five points cannot back a 90 percent promise: the
+    rank ceil(6 * 0.9) is 6, past the 5 residuals, so the
+    interval must be unbounded rather than quietly
+    narrower. Nine points are the fewest that can.
+    """
+    model = SplitConformalRegressor(alpha=0.10)
+    model.fit([0.0, 1.0, 2.0], [0.0, 2.0, 4.0])
+    x = np.arange(9.0)
+    y = 2.0 * x + x / 10.0
+
+    model.calibrate(x[:5], y[:5])
+    assert model.half_width_ == np.inf
+    assert model.coverage([100.0], [-50.0]) == 1.0
+
+    model.calibrate(x, y)
+    assert np.isclose(model.half_width_, 0.8)

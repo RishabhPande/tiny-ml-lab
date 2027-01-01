@@ -72,18 +72,23 @@ class SplitConformalRegressor:
         """Set the half width from calibration residuals.
 
         The half width is the sorted absolute residual at
-        rank ceil((n + 1) * (1 - alpha)), capped at n.
-        The plus one is the finite sample correction that
-        turns a plain quantile into the conformal promise:
-        at least 1 - alpha coverage on future points drawn
-        the same way as the calibration points.
+        rank ceil((n + 1) * (1 - alpha)). The plus one is
+        the finite sample correction that turns a plain
+        quantile into the conformal promise: at least
+        1 - alpha coverage on future points drawn the same
+        way as the calibration points. When that rank is
+        past n, too few calibration points exist to keep
+        the promise with any finite width, so the half
+        width is infinite.
         """
         y = np.asarray(y, dtype=float)
         residuals = np.abs(y - self.predict(x))
         n = len(residuals)
         rank = int(np.ceil((n + 1) * (1.0 - self.alpha)))
-        rank = min(rank, n)
-        self.half_width_ = float(np.sort(residuals)[rank - 1])
+        if rank > n:
+            self.half_width_ = float("inf")
+        else:
+            self.half_width_ = float(np.sort(residuals)[rank - 1])
         return self
 
     def predict_interval(self, x):
